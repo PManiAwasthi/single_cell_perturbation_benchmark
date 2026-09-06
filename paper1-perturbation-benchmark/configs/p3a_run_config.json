@@ -1,0 +1,33 @@
+{
+  "experiment": "P3-A perturbation efficiency",
+  "date": "2026-09-06 12:10:07",
+  "source_table": "experiments/p3b/outputs/analysis_table.parquet",
+  "dataset": "norman_from_scfoundation (Ahlmann-Eltze Nature Methods 2025 archive)",
+  "n_perturbations": 122,
+  "n_genes": 1000,
+  "n_seeds": 5,
+  "methods": [
+    "additive_model",
+    "cpa",
+    "gears",
+    "geneformer",
+    "no_change",
+    "scbert",
+    "scfoundation",
+    "scgpt",
+    "uce"
+  ],
+  "baselines": [
+    "additive_model",
+    "no_change"
+  ],
+  "primary_efficiency": "min(RMS(A-ctrl), RMS(B-ctrl)) over 1000 readout genes",
+  "efficiency_rationale": "computed from observed SINGLE-perturbation profiles, not from the prediction target AB; never an input to any model",
+  "target_gene_efficiency_available": false,
+  "target_gene_note": "only 4/68 perturbed genes are among the 1000 readout genes, so target-knockdown efficiency is uncomputable in this coordinate system",
+  "strata": "equal-n quintiles over perturbations",
+  "n_bootstrap": 2000,
+  "n_permutation": 1000,
+  "statistical_unit": "perturbation (seeds averaged within perturbation)",
+  "seed": 20260906
+}

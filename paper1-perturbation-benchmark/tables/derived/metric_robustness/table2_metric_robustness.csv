@@ -1,0 +1,7 @@
+metric,estimand,question,direction,additive,best_deep_model,best_value,n_models_favoured,n_model_seed_favoured,interpretation
+mse,E1,overall error,lower,0.0092,Geneformer,0.0141,0,0,Additive best; every deep-model CI strictly negative
+mae,E1,overall error,lower,0.0682,Geneformer,0.0818,0,0,"Additive best; outlier-robust, same conclusion"
+pearson_dctrl,E2,control-relative response,higher,0.8928,Geneformer,0.7784,0,0,Additive best by a wide margin; the shape metric raised in the rebuttal literature does not reverse the result
+r2_dctrl,E2,control-relative response,higher,0.5917,Geneformer,0.3742,0,0,Additive best; equals 1 - MSE_model/MSE_no-change
+r2_dadd,E3,additive-residual error,higher,-0.0,Geneformer,-1.2956,0,0,All deep models negative (worse than additive); equals 1 - MSE_model/MSE_additive
+pearson_dadd,E4,residual shape,higher,-0.0122,GEARS,0.4154,7,35,"DEGENERATE-REFERENCE DIAGNOSTIC: additive predicts zero residual so its value (-0.0122) is archive noise. Meaningful null is no-change (0.3700); only scBERT/UCE exceed it (+0.040 [+0.010,+0.070])"

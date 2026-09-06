@@ -1,0 +1,17 @@
+{
+  "n_perturbations": 122,
+  "n_genes": 1000,
+  "n_seeds": 5,
+  "perts_per_seed": 62,
+  "coverage_complete": true,
+  "missing_values": 0,
+  "seeds_per_perturbation": {
+    "3": 41,
+    "2": 38,
+    "1": 21,
+    "4": 20,
+    "5": 2
+  },
+  "exclusion_rule": "none applied: coverage is complete (every method x seed has all 62 held-out doubles, all 1000 readout genes) and there are zero missing values; no perturbation qualified for exclusion",
+  "unit_note": "cells are not available in this coordinate system; the archive is pseudobulk per perturbation, so cells-per-perturbation is not a QC axis here"
+}

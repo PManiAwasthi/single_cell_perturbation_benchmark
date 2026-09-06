@@ -1,0 +1,12 @@
+# Exact versions captured from the execution environment on 2026-09-06
+# Python analysis stack (production evaluation)
+numpy==2.4.2
+pandas==3.0.0
+scipy==1.17.0
+scikit-learn==1.8.0
+statsmodels==0.14.5
+pyarrow==21.0.0
+matplotlib==3.10.8
+seaborn==0.13.2
+h5py==3.14.0
+openpyxl==3.1.5

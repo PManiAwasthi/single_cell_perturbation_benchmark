@@ -1,0 +1,48 @@
+{
+  "experiment": "P4 conditional decomposition",
+  "date": "2026-09-06 12:40:28",
+  "source_table": "experiments/p3b/outputs/analysis_table.parquet",
+  "dataset": "norman_from_scfoundation (Ahlmann-Eltze Nature Methods 2025 archive)",
+  "n_perturbations": 122,
+  "n_genes": 1000,
+  "n_seeds": 5,
+  "methods": [
+    "additive_model",
+    "cpa",
+    "gears",
+    "geneformer",
+    "no_change",
+    "scbert",
+    "scfoundation",
+    "scgpt",
+    "uce"
+  ],
+  "residual": "R_AB = AB - (A + B - ctrl), observed quantities only",
+  "total_magnitude": "T_AB = AB - ctrl",
+  "exact_identities": {
+    "mse_additive_equals_mean_R_squared": true,
+    "mse_no_change_equals_mean_T_squared": true,
+    "note": "verified numerically to 1e-9; the two baselines ARE the two decomposition terms"
+  },
+  "control_C_additive_identity": {
+    "max_abs_add_minus_ABctrl": 0.0,
+    "max_abs_error_minus_AB_add": 1.9498291869979312e-14,
+    "max_abs_additive_model_pred_minus_add": 2.3841859064788196e-07,
+    "max_abs_no_change_pred_minus_ctrl": 0.0
+  },
+  "predictor3": "additive + leave-one-perturbation-out per-gene mean residual (no leakage)",
+  "gene_rule": "within each perturbation, top 20% of genes by |R| (fixed before inspecting any model result)",
+  "leakage": {
+    "residual_uses_only_observed_A_B_AB_ctrl": true,
+    "used_as_model_input": false,
+    "used_to_select_test_perturbations": false,
+    "altered_the_split": false
+  },
+  "statistical_unit": "perturbation",
+  "n_quintiles": 5,
+  "n_permutation": 5000,
+  "n_bootstrap": 2000,
+  "multiplicity": "Benjamini-Hochberg across methods",
+  "rng_seed": 20260906,
+  "elapsed_s": 73.7
+}

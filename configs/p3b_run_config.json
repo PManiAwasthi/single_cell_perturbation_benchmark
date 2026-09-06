@@ -1,0 +1,53 @@
+{
+  "thresholds": {
+    "upper": 0.2017036676,
+    "lower": -0.2138856649
+  },
+  "methods": [
+    "no_change",
+    "additive_model",
+    "scgpt",
+    "scfoundation",
+    "uce",
+    "scbert",
+    "geneformer",
+    "gears",
+    "cpa"
+  ],
+  "fdps": [
+    0.01,
+    0.05,
+    0.1,
+    0.25,
+    0.5,
+    0.75,
+    0.9,
+    0.95,
+    0.99
+  ],
+  "n_analysis_rows": 2790000,
+  "n_synergy": 1814,
+  "n_buffering": 6624,
+  "manifest": {
+    "source_rds": "double_perturbation_results_predictions.RDS",
+    "source_md5": "8d37871d0a442f721e2c3c7d22efffbe",
+    "zenodo": "10.5281/zenodo.16092690",
+    "r_version": "R version 4.4.3 (2025-02-28 ucrt)",
+    "locfdr_version": "1.1.8",
+    "n_elements": 50,
+    "methods": "additive_model,cpa,gears,geneformer,ground_truth,scbert,scfoundation,scgpt,uce,uce33",
+    "seeds": "1,2,3,4,5",
+    "n_genes_total": 19264,
+    "readout_genes": 1000,
+    "readout_gene_rule": "expr_rank <= 1000 from ground_truth ctrl, descending, ties=first",
+    "gene_subset_method": "name-based indexing (no positional reordering)",
+    "perturbation_canonicalisation": "str_split on [+_], n=2; bare single -> GENE+ctrl; ctrl -> ctrl",
+    "n_double_perturbations": 124,
+    "upper_thres": 0.2017036676,
+    "lower_thres": -0.2138856649,
+    "n_interactions_seed1": 5035,
+    "n_obs_seed1": 124000,
+    "gt_wide_rows": 620000,
+    "model_rows": 3100000
+  }
+}

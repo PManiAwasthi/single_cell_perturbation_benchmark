@@ -1,0 +1,24 @@
+# Large primary archives - referenced, never committed (see data/README.md)
+*.RDS
+*.h5ad
+*.zip
+*.tar.gz
+
+# Large regenerable intermediates
+*.parquet
+
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+env/
+
+# R
+.Rhistory
+.RData
+.Rproj.user/
+
+# OS
+.DS_Store
+Thumbs.db

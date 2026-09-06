@@ -1,0 +1,1547 @@
+{
+  "Ahlmann-Eltze benchmark": {
+    "mode": "doi",
+    "query": "10.1038/s41592-025-02772-6",
+    "result": {
+      "title": "Deep-learning-based gene perturbation effect prediction does not yet outperform simple linear baselines",
+      "authors": [
+        [
+          "Ahlmann-Eltze",
+          "Constantin"
+        ],
+        [
+          "Huber",
+          "Wolfgang"
+        ],
+        [
+          "Anders",
+          "Simon"
+        ]
+      ],
+      "n_authors": 3,
+      "container": "Nature Methods",
+      "volume": "22",
+      "issue": "8",
+      "page": "1657-1661",
+      "article_number": null,
+      "year": 2025,
+      "type": "journal-article",
+      "doi": "10.1038/s41592-025-02772-6"
+    }
+  },
+  "NatMethods generalizable benchmark": {
+    "mode": "doi",
+    "query": "10.1038/s41592-025-02980-0",
+    "result": {
+      "title": "Benchmarking algorithms for generalizable single-cell perturbation response prediction",
+      "authors": [
+        [
+          "Wei",
+          "Zhiting"
+        ],
+        [
+          "Wang",
+          "Yiheng"
+        ],
+        [
+          "Gao",
+          "Yicheng"
+        ],
+        [
+          "Wang",
+          "Shuguang"
+        ],
+        [
+          "Li",
+          "Ping"
+        ],
+        [
+          "Si",
+          "Duanmiao"
+        ],
+        [
+          "Gao",
+          "Yuli"
+        ],
+        [
+          "Wu",
+          "Siqi"
+        ],
+        [
+          "Li",
+          "Danlu"
+        ],
+        [
+          "Dong",
+          "Kejing"
+        ],
+        [
+          "Yang",
+          "Xingbo"
+        ],
+        [
+          "Tang",
+          "Chen"
+        ],
+        [
+          "Fu",
+          "Shaliu"
+        ],
+        [
+          "Chen",
+          "Xiaohan"
+        ],
+        [
+          "Li",
+          "Wannian"
+        ],
+        [
+          "You",
+          "Yuzhou"
+        ],
+        [
+          "Zhang",
+          "Chen"
+        ],
+        [
+          "Liang",
+          "Aibin"
+        ],
+        [
+          "Chuai",
+          "Guohui"
+        ],
+        [
+          "Liu",
+          "Qi"
+        ]
+      ],
+      "n_authors": 20,
+      "container": "Nature Methods",
+      "volume": "23",
+      "issue": "2",
+      "page": "451-464",
+      "article_number": null,
+      "year": 2026,
+      "type": "journal-article",
+      "doi": "10.1038/s41592-025-02980-0"
+    }
+  },
+  "Miller rebuttal (bioRxiv)": {
+    "mode": "doi",
+    "query": "10.1101/2025.10.20.683304",
+    "result": {
+      "title": "Deep Learning-Based Genetic Perturbation Models\n                  <i>Do</i>\n                  Outperform Uninformative Baselines on Well-Calibrated Metrics",
+      "authors": [
+        [
+          "Miller",
+          "Henry E."
+        ],
+        [
+          "Mejia",
+          "Gabriel M."
+        ],
+        [
+          "Leblanc",
+          "Francis J. A."
+        ],
+        [
+          "Wang",
+          "Bo"
+        ],
+        [
+          "Swain",
+          "Brendan"
+        ],
+        [
+          "Camillo",
+          "Lucas Paulo de Lima"
+        ]
+      ],
+      "n_authors": 6,
+      "container": "",
+      "volume": null,
+      "issue": null,
+      "page": null,
+      "article_number": null,
+      "year": 2025,
+      "type": "posted-content",
+      "doi": "10.1101/2025.10.20.683304"
+    }
+  },
+  "Phillips epistasis": {
+    "mode": "search",
+    "query": "Epistasis the essential role of gene interactions in the structure and evolution of genetic systems Phillips Nature Reviews Genetics 2008",
+    "candidates": [
+      {
+        "title": "Epistasis \u2014 the essential role of gene interactions in the structure and evolution of genetic systems",
+        "authors": [
+          [
+            "Phillips",
+            "Patrick C."
+          ]
+        ],
+        "n_authors": 1,
+        "container": "Nature Reviews Genetics",
+        "volume": "9",
+        "issue": "11",
+        "page": "855-867",
+        "article_number": null,
+        "year": 2008,
+        "type": "journal-article",
+        "doi": "10.1038/nrg2452"
+      },
+      {
+        "title": "Epistasis and quantitative traits: using model organisms to study gene\u2013gene interactions",
+        "authors": [
+          [
+            "Mackay",
+            "Trudy F. C."
+          ]
+        ],
+        "n_authors": 1,
+        "container": "Nature Reviews Genetics",
+        "volume": "15",
+        "issue": "1",
+        "page": "22-33",
+        "article_number": null,
+        "year": 2014,
+        "type": "journal-article",
+        "doi": "10.1038/nrg3627"
+      },
+      {
+        "title": "Epistasis and Gene Linkage in Modern Genomics: Unraveling Complex Genetic Interactions",
+        "authors": [
+          [
+            "Adedibu",
+            "Peter Adeolu"
+          ]
+        ],
+        "n_authors": 1,
+        "container": "",
+        "volume": null,
+        "issue": null,
+        "page": null,
+        "article_number": null,
+        "year": 2023,
+        "type": "posted-content",
+        "doi": "10.14293/pr2199.000146.v1"
+      }
+    ]
+  },
+  "Norman CRISPRa screen": {
+    "mode": "search",
+    "query": "Exploring genetic interaction manifolds constructed from rich single-cell phenotypes Norman Science 2019",
+    "candidates": [
+      {
+        "title": "Exploring genetic interaction manifolds constructed from rich single-cell phenotypes",
+        "authors": [
+          [
+            "Norman",
+            "Thomas M."
+          ],
+          [
+            "Horlbeck",
+            "Max A."
+          ],
+          [
+            "Replogle",
+            "Joseph M."
+          ],
+          [
+            "Ge",
+            "Alex Y."
+          ],
+          [
+            "Xu",
+            "Albert"
+          ],
+          [
+            "Jost",
+            "Marco"
+          ],
+          [
+            "Gilbert",
+            "Luke A."
+          ],
+          [
+            "Weissman",
+            "Jonathan S."
+          ]
+        ],
+        "n_authors": 8,
+        "container": "Science",
+        "volume": "365",
+        "issue": "6455",
+        "page": "786-793",
+        "article_number": null,
+        "year": 2019,
+        "type": "journal-article",
+        "doi": "10.1126/science.aax4438"
+      },
+      {
+        "title": "Faculty Opinions recommendation of Exploring genetic interaction manifolds constructed from rich single-cell phenotypes.",
+        "authors": [
+          [
+            "Ruppin",
+            "Eytan"
+          ],
+          [
+            "Sinha",
+            "Sanju"
+          ]
+        ],
+        "n_authors": 2,
+        "container": "Faculty Opinions \u2013 Post-Publication Peer Review of the Biomedical Literature",
+        "volume": null,
+        "issue": null,
+        "page": null,
+        "article_number": null,
+        "year": 2019,
+        "type": "dataset",
+        "doi": "10.3410/f.736387820.793564518"
+      },
+      {
+        "title": "Exploring genetic interaction manifolds constructed from rich phenotypes",
+        "authors": [
+          [
+            "Norman",
+            "Thomas M."
+          ],
+          [
+            "Horlbeck",
+            "Max A."
+          ],
+          [
+            "Replogle",
+            "Joseph M."
+          ],
+          [
+            "Ge",
+            "Alex Y."
+          ],
+          [
+            "Xu",
+            "Albert"
+          ],
+          [
+            "Jost",
+            "Marco"
+          ],
+          [
+            "Gilbert",
+            "Luke A."
+          ],
+          [
+            "Weissman",
+            "Jonathan S."
+          ]
+        ],
+        "n_authors": 8,
+        "container": "",
+        "volume": null,
+        "issue": null,
+        "page": null,
+        "article_number": null,
+        "year": 2019,
+        "type": "posted-content",
+        "doi": "10.1101/601096"
+      }
+    ]
+  },
+  "Geneformer": {
+    "mode": "search",
+    "query": "Transfer learning enables predictions in network biology Theodoris Nature 2023",
+    "candidates": [
+      {
+        "title": "Transfer learning enables predictions in network biology",
+        "authors": [
+          [
+            "Theodoris",
+            "Christina V."
+          ],
+          [
+            "Xiao",
+            "Ling"
+          ],
+          [
+            "Chopra",
+            "Anant"
+          ],
+          [
+            "Chaffin",
+            "Mark D."
+          ],
+          [
+            "Al Sayed",
+            "Zeina R."
+          ],
+          [
+            "Hill",
+            "Matthew C."
+          ],
+          [
+            "Mantineo",
+            "Helene"
+          ],
+          [
+            "Brydon",
+            "Elizabeth M."
+          ],
+          [
+            "Zeng",
+            "Zexian"
+          ],
+          [
+            "Liu",
+            "X. Shirley"
+          ],
+          [
+            "Ellinor",
+            "Patrick T."
+          ]
+        ],
+        "n_authors": 11,
+        "container": "Nature",
+        "volume": "618",
+        "issue": "7965",
+        "page": "616-624",
+        "article_number": null,
+        "year": 2023,
+        "type": "journal-article",
+        "doi": "10.1038/s41586-023-06139-9"
+      },
+      {
+        "title": "Machine-learning model makes predictions about network biology",
+        "authors": [],
+        "n_authors": 0,
+        "container": "Nature",
+        "volume": null,
+        "issue": null,
+        "page": null,
+        "article_number": null,
+        "year": 2023,
+        "type": "journal-article",
+        "doi": "10.1038/d41586-023-01504-0"
+      },
+      {
+        "title": "Scaling and quantization of large-scale foundation model enables resource-efficient predictions in network biology",
+        "authors": [
+          [
+            "Chen",
+            "Han"
+          ],
+          [
+            "Venkatesh",
+            "Madhavan S."
+          ],
+          [
+            "G\u03ccmez Ortega",
+            "Javier"
+          ],
+          [
+            "Mahesh",
+            "Siddharth V."
+          ],
+          [
+            "Nandi",
+            "Tarak N."
+          ],
+          [
+            "Madduri",
+            "Ravi K."
+          ],
+          [
+            "Pelka",
+            "Karin"
+          ],
+          [
+            "Theodoris",
+            "Christina V."
+          ]
+        ],
+        "n_authors": 8,
+        "container": "Nature Computational Science",
+        "volume": "6",
+        "issue": "5",
+        "page": "450-463",
+        "article_number": null,
+        "year": 2026,
+        "type": "journal-article",
+        "doi": "10.1038/s43588-026-00972-4"
+      }
+    ]
+  },
+  "scGPT": {
+    "mode": "search",
+    "query": "scGPT toward building a foundation model for single-cell multi-omics using generative AI Cui Nature Methods 2024",
+    "candidates": [
+      {
+        "title": "scGPT: toward building a foundation model for single-cell multi-omics using generative AI",
+        "authors": [
+          [
+            "Cui",
+            "Haotian"
+          ],
+          [
+            "Wang",
+            "Chloe"
+          ],
+          [
+            "Maan",
+            "Hassaan"
+          ],
+          [
+            "Pang",
+            "Kuan"
+          ],
+          [
+            "Luo",
+            "Fengning"
+          ],
+          [
+            "Duan",
+            "Nan"
+          ],
+          [
+            "Wang",
+            "Bo"
+          ]
+        ],
+        "n_authors": 7,
+        "container": "Nature Methods",
+        "volume": "21",
+        "issue": "8",
+        "page": "1470-1480",
+        "article_number": null,
+        "year": 2024,
+        "type": "journal-article",
+        "doi": "10.1038/s41592-024-02201-0"
+      },
+      {
+        "title": "scGPT: Towards Building a Foundation Model for Single-Cell Multi-omics Using Generative AI",
+        "authors": [
+          [
+            "Cui",
+            "Haotian"
+          ],
+          [
+            "Wang",
+            "Chloe"
+          ],
+          [
+            "Maan",
+            "Hassaan"
+          ],
+          [
+            "Pang",
+            "Kuan"
+          ],
+          [
+            "Luo",
+            "Fengning"
+          ],
+          [
+            "Wang",
+            "Bo"
+          ]
+        ],
+        "n_authors": 6,
+        "container": "",
+        "volume": null,
+        "issue": null,
+        "page": null,
+        "article_number": null,
+        "year": 2023,
+        "type": "posted-content",
+        "doi": "10.1101/2023.04.30.538439"
+      },
+      {
+        "title": "scGPT-spatial: Continual Pretraining of Single-Cell Foundation Model for Spatial Transcriptomics",
+        "authors": [
+          [
+            "Wang",
+            "Chloe"
+          ],
+          [
+            "Cui",
+            "Haotian"
+          ],
+          [
+            "Zhang",
+            "Andrew"
+          ],
+          [
+            "Xie",
+            "Ronald"
+          ],
+          [
+            "Goodarzi",
+            "Hani"
+          ],
+          [
+            "Wang",
+            "Bo"
+          ]
+        ],
+        "n_authors": 6,
+        "container": "",
+        "volume": null,
+        "issue": null,
+        "page": null,
+        "article_number": null,
+        "year": 2025,
+        "type": "posted-content",
+        "doi": "10.1101/2025.02.05.636714"
+      }
+    ]
+  },
+  "scFoundation": {
+    "mode": "search",
+    "query": "Large-scale foundation model on single-cell transcriptomics Hao Nature Methods 2024",
+    "candidates": [
+      {
+        "title": "Large-scale foundation model on single-cell transcriptomics",
+        "authors": [
+          [
+            "Hao",
+            "Minsheng"
+          ],
+          [
+            "Gong",
+            "Jing"
+          ],
+          [
+            "Zeng",
+            "Xin"
+          ],
+          [
+            "Liu",
+            "Chiming"
+          ],
+          [
+            "Guo",
+            "Yucheng"
+          ],
+          [
+            "Cheng",
+            "Xingyi"
+          ],
+          [
+            "Wang",
+            "Taifeng"
+          ],
+          [
+            "Ma",
+            "Jianzhu"
+          ],
+          [
+            "Zhang",
+            "Xuegong"
+          ],
+          [
+            "Song",
+            "Le"
+          ]
+        ],
+        "n_authors": 10,
+        "container": "Nature Methods",
+        "volume": "21",
+        "issue": "8",
+        "page": "1481-1491",
+        "article_number": null,
+        "year": 2024,
+        "type": "journal-article",
+        "doi": "10.1038/s41592-024-02305-7"
+      },
+      {
+        "title": "Large Scale Foundation Model on Single-cell Transcriptomics",
+        "authors": [
+          [
+            "Hao",
+            "Minsheng"
+          ],
+          [
+            "Gong",
+            "Jing"
+          ],
+          [
+            "Zeng",
+            "Xin"
+          ],
+          [
+            "Liu",
+            "Chiming"
+          ],
+          [
+            "Guo",
+            "Yucheng"
+          ],
+          [
+            "Cheng",
+            "Xingyi"
+          ],
+          [
+            "Wang",
+            "Taifeng"
+          ],
+          [
+            "Ma",
+            "Jianzhu"
+          ],
+          [
+            "Song",
+            "Le"
+          ],
+          [
+            "Zhang",
+            "Xuegong"
+          ]
+        ],
+        "n_authors": 10,
+        "container": "",
+        "volume": null,
+        "issue": null,
+        "page": null,
+        "article_number": null,
+        "year": 2023,
+        "type": "posted-content",
+        "doi": "10.1101/2023.05.29.542705"
+      },
+      {
+        "title": "scKEPLM: Knowledge enhanced large-scale pre-trained language model for single-cell transcriptomics",
+        "authors": [
+          [
+            "Li",
+            "Yang"
+          ],
+          [
+            "Qiao",
+            "Guanyu"
+          ],
+          [
+            "Wang",
+            "Guohua"
+          ]
+        ],
+        "n_authors": 3,
+        "container": "",
+        "volume": null,
+        "issue": null,
+        "page": null,
+        "article_number": null,
+        "year": 2024,
+        "type": "posted-content",
+        "doi": "10.1101/2024.07.09.602633"
+      }
+    ]
+  },
+  "GEARS": {
+    "mode": "search",
+    "query": "Predicting transcriptional outcomes of novel multigene perturbations with GEARS Roohani Nature Biotechnology",
+    "candidates": [
+      {
+        "title": "Predicting transcriptional outcomes of novel multigene perturbations with GEARS",
+        "authors": [
+          [
+            "Roohani",
+            "Yusuf"
+          ],
+          [
+            "Huang",
+            "Kexin"
+          ],
+          [
+            "Leskovec",
+            "Jure"
+          ]
+        ],
+        "n_authors": 3,
+        "container": "Nature Biotechnology",
+        "volume": "42",
+        "issue": "6",
+        "page": "927-935",
+        "article_number": null,
+        "year": 2024,
+        "type": "journal-article",
+        "doi": "10.1038/s41587-023-01905-6"
+      },
+      {
+        "title": "GEARS: Predicting transcriptional outcomes of novel multi-gene perturbations",
+        "authors": [
+          [
+            "Roohani",
+            "Yusuf"
+          ],
+          [
+            "Huang",
+            "Kexin"
+          ],
+          [
+            "Leskovec",
+            "Jure"
+          ]
+        ],
+        "n_authors": 3,
+        "container": "",
+        "volume": null,
+        "issue": null,
+        "page": null,
+        "article_number": null,
+        "year": 2022,
+        "type": "posted-content",
+        "doi": "10.1101/2022.07.12.499735"
+      },
+      {
+        "title": "Predicting the effects of multigene perturbations",
+        "authors": [
+          [
+            "Ertl",
+            "Henry"
+          ]
+        ],
+        "n_authors": 1,
+        "container": "Nature Reviews Genetics",
+        "volume": "24",
+        "issue": "11",
+        "page": "736-736",
+        "article_number": null,
+        "year": 2023,
+        "type": "journal-article",
+        "doi": "10.1038/s41576-023-00659-w"
+      }
+    ]
+  },
+  "CPA": {
+    "mode": "search",
+    "query": "Predicting cellular responses to complex perturbations in high-throughput screens Lotfollahi Molecular Systems Biology 2023",
+    "candidates": [
+      {
+        "title": "Predicting cellular responses to complex perturbations in high\u2010throughput screens",
+        "authors": [
+          [
+            "Lotfollahi",
+            "Mohammad"
+          ],
+          [
+            "Klimovskaia Susmelj",
+            "Anna"
+          ],
+          [
+            "De Donno",
+            "Carlo"
+          ],
+          [
+            "Hetzel",
+            "Leon"
+          ],
+          [
+            "Ji",
+            "Yuge"
+          ],
+          [
+            "Ibarra",
+            "Ignacio L"
+          ],
+          [
+            "Srivatsan",
+            "Sanjay R"
+          ],
+          [
+            "Naghipourfar",
+            "Mohsen"
+          ],
+          [
+            "Daza",
+            "Riza M"
+          ],
+          [
+            "Martin",
+            "Beth"
+          ],
+          [
+            "Shendure",
+            "Jay"
+          ],
+          [
+            "McFaline\u2010Figueroa",
+            "Jose L"
+          ],
+          [
+            "Boyeau",
+            "Pierre"
+          ],
+          [
+            "Wolf",
+            "F Alexander"
+          ],
+          [
+            "Yakubova",
+            "Nafissa"
+          ],
+          [
+            "G\u00fcnnemann",
+            "Stephan"
+          ],
+          [
+            "Trapnell",
+            "Cole"
+          ],
+          [
+            "Lopez\u2010Paz",
+            "David"
+          ],
+          [
+            "Theis",
+            "Fabian J"
+          ]
+        ],
+        "n_authors": 19,
+        "container": "Molecular Systems Biology",
+        "volume": "19",
+        "issue": "6",
+        "page": null,
+        "article_number": "MSB202211517",
+        "year": 2023,
+        "type": "journal-article",
+        "doi": "10.15252/msb.202211517"
+      },
+      {
+        "title": "Learning interpretable cellular responses to complex perturbations in high-throughput screens",
+        "authors": [
+          [
+            "Lotfollahi",
+            "Mohammad"
+          ],
+          [
+            "Susmelj",
+            "Anna Klimovskaia"
+          ],
+          [
+            "De Donno",
+            "Carlo"
+          ],
+          [
+            "Ji",
+            "Yuge"
+          ],
+          [
+            "Ibarra",
+            "Ignacio L."
+          ],
+          [
+            "Wolf",
+            "F. Alexander"
+          ],
+          [
+            "Yakubova",
+            "Nafissa"
+          ],
+          [
+            "Theis",
+            "Fabian J."
+          ],
+          [
+            "Lopez-Paz",
+            "David"
+          ]
+        ],
+        "n_authors": 9,
+        "container": "",
+        "volume": null,
+        "issue": null,
+        "page": null,
+        "article_number": null,
+        "year": 2021,
+        "type": "posted-content",
+        "doi": "10.1101/2021.04.14.439903"
+      },
+      {
+        "title": "Predicting cell morphological responses to perturbations using generative modeling",
+        "authors": [
+          [
+            "Palma",
+            "Alessandro"
+          ],
+          [
+            "Theis",
+            "Fabian J."
+          ],
+          [
+            "Lotfollahi",
+            "Mohammad"
+          ]
+        ],
+        "n_authors": 3,
+        "container": "",
+        "volume": null,
+        "issue": null,
+        "page": null,
+        "article_number": null,
+        "year": 2023,
+        "type": "posted-content",
+        "doi": "10.1101/2023.07.17.549216"
+      }
+    ]
+  },
+  "scBERT": {
+    "mode": "search",
+    "query": "scBERT as a large-scale pretrained deep language model for cell type annotation of single-cell RNA-seq data Yang Nature Machine Intelligence 2022",
+    "candidates": [
+      {
+        "title": "scBERT as a large-scale pretrained deep language model for cell type annotation of single-cell RNA-seq data",
+        "authors": [
+          [
+            "Yang",
+            "Fan"
+          ],
+          [
+            "Wang",
+            "Wenchuan"
+          ],
+          [
+            "Wang",
+            "Fang"
+          ],
+          [
+            "Fang",
+            "Yuan"
+          ],
+          [
+            "Tang",
+            "Duyu"
+          ],
+          [
+            "Huang",
+            "Junzhou"
+          ],
+          [
+            "Lu",
+            "Hui"
+          ],
+          [
+            "Yao",
+            "Jianhua"
+          ]
+        ],
+        "n_authors": 8,
+        "container": "Nature Machine Intelligence",
+        "volume": "4",
+        "issue": "10",
+        "page": "852-866",
+        "article_number": null,
+        "year": 2022,
+        "type": "journal-article",
+        "doi": "10.1038/s42256-022-00534-z"
+      },
+      {
+        "title": "scBERT as a Large-scale Pretrained Deep Language Model for Cell Type Annotation of Single-cell RNA-seq Data",
+        "authors": [
+          [
+            "Yang",
+            "Fan"
+          ],
+          [
+            "Wang",
+            "Wenchuan"
+          ],
+          [
+            "Wang",
+            "Fang"
+          ],
+          [
+            "Fang",
+            "Yuan"
+          ],
+          [
+            "Tang",
+            "Duyu"
+          ],
+          [
+            "Huang",
+            "Junzhou"
+          ],
+          [
+            "Lu",
+            "Hui"
+          ],
+          [
+            "Yao",
+            "Jianhua"
+          ]
+        ],
+        "n_authors": 8,
+        "container": "",
+        "volume": null,
+        "issue": null,
+        "page": null,
+        "article_number": null,
+        "year": 2021,
+        "type": "posted-content",
+        "doi": "10.1101/2021.12.05.471261"
+      },
+      {
+        "title": "Benchmarking Machine Learning Models for Cell Type Annotation in Single-Cell vs Single-Nucleus RNA-Seq Data",
+        "authors": [
+          [
+            "Tortelote",
+            "Giovane"
+          ]
+        ],
+        "n_authors": 1,
+        "container": "",
+        "volume": null,
+        "issue": null,
+        "page": null,
+        "article_number": null,
+        "year": 2025,
+        "type": "posted-content",
+        "doi": "10.21203/rs.3.rs-5754289/v1"
+      }
+    ]
+  },
+  "UCE universal cell embeddings": {
+    "mode": "search",
+    "query": "Universal cell embeddings a foundation model for cell biology Rosen",
+    "candidates": [
+      {
+        "title": "Universal Cell Embeddings: A Foundation Model for Cell Biology",
+        "authors": [
+          [
+            "Rosen",
+            "Yanay"
+          ],
+          [
+            "Roohani",
+            "Yusuf"
+          ],
+          [
+            "Agrawal",
+            "Ayush"
+          ],
+          [
+            "Samotorcan",
+            "Leon"
+          ],
+          [
+            "",
+            ""
+          ],
+          [
+            "Quake",
+            "Stephen R."
+          ],
+          [
+            "Leskovec",
+            "Jure"
+          ]
+        ],
+        "n_authors": 7,
+        "container": "",
+        "volume": null,
+        "issue": null,
+        "page": null,
+        "article_number": null,
+        "year": 2023,
+        "type": "posted-content",
+        "doi": "10.1101/2023.11.28.568918"
+      },
+      {
+        "title": "A transcriptomics-native foundation model for universal cell representation and virtual cell synthesis",
+        "authors": [
+          [
+            "Jiang",
+            "Xiaohui"
+          ],
+          [
+            "Xie",
+            "Jichun"
+          ]
+        ],
+        "n_authors": 2,
+        "container": "",
+        "volume": null,
+        "issue": null,
+        "page": null,
+        "article_number": null,
+        "year": 2026,
+        "type": "posted-content",
+        "doi": "10.64898/2026.04.12.718016"
+      },
+      {
+        "title": "Universal cell embedding provides a foundation model for cell biology",
+        "authors": [
+          [
+            "Rosen",
+            "Yanay"
+          ],
+          [
+            "Roohani",
+            "Yusuf"
+          ],
+          [
+            "Agrawal",
+            "Ayush"
+          ],
+          [
+            "Samotor\u010dan",
+            "Leon"
+          ],
+          [
+            "",
+            ""
+          ],
+          [
+            "Quake",
+            "Stephen R."
+          ],
+          [
+            "Leskovec",
+            "Jure"
+          ]
+        ],
+        "n_authors": 7,
+        "container": "Nature",
+        "volume": "656",
+        "issue": "8126",
+        "page": "183-191",
+        "article_number": null,
+        "year": 2026,
+        "type": "journal-article",
+        "doi": "10.1038/s41586-026-10689-z"
+      }
+    ]
+  },
+  "Replogle Perturb-seq": {
+    "mode": "search",
+    "query": "Mapping information-rich genotype-phenotype landscapes with genome-scale Perturb-seq Replogle Cell 2022",
+    "candidates": [
+      {
+        "title": "Faculty Opinions recommendation of Mapping information-rich genotype-phenotype landscapes with genome-scale Perturb-seq.",
+        "authors": [
+          [
+            "Zhang",
+            "Michael"
+          ],
+          [
+            "Xuan",
+            "Zhenyu"
+          ]
+        ],
+        "n_authors": 2,
+        "container": "Faculty Opinions \u2013 Post-Publication Peer Review of the Biomedical Literature",
+        "volume": null,
+        "issue": null,
+        "page": null,
+        "article_number": null,
+        "year": 2022,
+        "type": "dataset",
+        "doi": "10.3410/f.742187060.793595639"
+      },
+      {
+        "title": "Mapping information-rich genotype-phenotype landscapes with genome-scale Perturb-seq",
+        "authors": [
+          [
+            "Replogle",
+            "Joseph M."
+          ],
+          [
+            "Saunders",
+            "Reuben A."
+          ],
+          [
+            "Pogson",
+            "Angela N."
+          ],
+          [
+            "Hussmann",
+            "Jeffrey A."
+          ],
+          [
+            "Lenail",
+            "Alexander"
+          ],
+          [
+            "Guna",
+            "Alina"
+          ],
+          [
+            "Mascibroda",
+            "Lauren"
+          ],
+          [
+            "Wagner",
+            "Eric J."
+          ],
+          [
+            "Adelman",
+            "Karen"
+          ],
+          [
+            "Lithwick-Yanai",
+            "Gila"
+          ],
+          [
+            "Iremadze",
+            "Nika"
+          ],
+          [
+            "Oberstrass",
+            "Florian"
+          ],
+          [
+            "Lipson",
+            "Doron"
+          ],
+          [
+            "Bonnar",
+            "Jessica L."
+          ],
+          [
+            "Jost",
+            "Marco"
+          ],
+          [
+            "Norman",
+            "Thomas M."
+          ],
+          [
+            "Weissman",
+            "Jonathan S."
+          ]
+        ],
+        "n_authors": 17,
+        "container": "Cell",
+        "volume": "185",
+        "issue": "14",
+        "page": "2559-2575.e28",
+        "article_number": null,
+        "year": 2022,
+        "type": "journal-article",
+        "doi": "10.1016/j.cell.2022.05.013"
+      },
+      {
+        "title": "Mapping information-rich genotype-phenotype landscapes with genome-scale Perturb-seq",
+        "authors": [
+          [
+            "Replogle",
+            "Joseph M."
+          ],
+          [
+            "Saunders",
+            "Reuben A."
+          ],
+          [
+            "Pogson",
+            "Angela N."
+          ],
+          [
+            "Hussmann",
+            "Jeffrey A."
+          ],
+          [
+            "Lenail",
+            "Alexander"
+          ],
+          [
+            "Guna",
+            "Alina"
+          ],
+          [
+            "Mascibroda",
+            "Lauren"
+          ],
+          [
+            "Wagner",
+            "Eric J."
+          ],
+          [
+            "Adelman",
+            "Karen"
+          ],
+          [
+            "Lithwick-Yanai",
+            "Gila"
+          ],
+          [
+            "Iremadze",
+            "Nika"
+          ],
+          [
+            "Oberstrass",
+            "Florian"
+          ],
+          [
+            "Lipson",
+            "Doron"
+          ],
+          [
+            "Bonnar",
+            "Jessica L."
+          ],
+          [
+            "Jost",
+            "Marco"
+          ],
+          [
+            "Norman",
+            "Thomas M."
+          ],
+          [
+            "Weissman",
+            "Jonathan S."
+          ]
+        ],
+        "n_authors": 17,
+        "container": "",
+        "volume": null,
+        "issue": null,
+        "page": null,
+        "article_number": null,
+        "year": 2021,
+        "type": "posted-content",
+        "doi": "10.1101/2021.12.16.473013"
+      }
+    ]
+  },
+  "Efron locfdr / local FDR": {
+    "mode": "search",
+    "query": "Efron Large-scale simultaneous hypothesis testing the choice of a null hypothesis Journal of the American Statistical Association 2004",
+    "candidates": [
+      {
+        "title": "Large-Scale Simultaneous Hypothesis Testing",
+        "authors": [
+          [
+            "Efron",
+            "Bradley"
+          ]
+        ],
+        "n_authors": 1,
+        "container": "Journal of the American Statistical Association",
+        "volume": "99",
+        "issue": "465",
+        "page": "96-104",
+        "article_number": null,
+        "year": 2004,
+        "type": "journal-article",
+        "doi": "10.1198/016214504000000089"
+      },
+      {
+        "title": "Large-Scale Simultaneous Hypothesis Testing: The Choice of a Null Hypothesis",
+        "authors": [
+          [
+            "Newton",
+            "Michael A."
+          ]
+        ],
+        "n_authors": 1,
+        "container": "Springer Series in Statistics",
+        "volume": null,
+        "issue": null,
+        "page": "480-492",
+        "article_number": null,
+        "year": null,
+        "type": "book-chapter",
+        "doi": "10.1007/978-0-387-75692-9_21"
+      },
+      {
+        "title": "Correlation and Large-Scale Simultaneous Significance Testing",
+        "authors": [
+          [
+            "Efron",
+            "Bradley"
+          ]
+        ],
+        "n_authors": 1,
+        "container": "Journal of the American Statistical Association",
+        "volume": "102",
+        "issue": "477",
+        "page": "93-103",
+        "article_number": null,
+        "year": 2007,
+        "type": "journal-article",
+        "doi": "10.1198/016214506000001211"
+      }
+    ]
+  },
+  "Benjamini-Hochberg FDR": {
+    "mode": "search",
+    "query": "Controlling the false discovery rate a practical and powerful approach to multiple testing Benjamini Hochberg 1995",
+    "candidates": [
+      {
+        "title": "Controlling the False Discovery Rate: A Practical and Powerful Approach to Multiple Testing",
+        "authors": [
+          [
+            "Benjamini",
+            "Yoav"
+          ],
+          [
+            "Hochberg",
+            "Yosef"
+          ]
+        ],
+        "n_authors": 2,
+        "container": "Journal of the Royal Statistical Society Series B: Statistical Methodology",
+        "volume": "57",
+        "issue": "1",
+        "page": "289-300",
+        "article_number": null,
+        "year": 1995,
+        "type": "journal-article",
+        "doi": "10.1111/j.2517-6161.1995.tb02031.x"
+      },
+      {
+        "title": "False discovery rate control: Moving beyond the Benjamini\u2013Hochberg method",
+        "authors": [
+          [
+            "Koner",
+            "Salil"
+          ],
+          [
+            "Sarkar",
+            "Navonil"
+          ],
+          [
+            "Laha",
+            "Nilanjana"
+          ]
+        ],
+        "n_authors": 3,
+        "container": "",
+        "volume": null,
+        "issue": null,
+        "page": null,
+        "article_number": null,
+        "year": 2024,
+        "type": "posted-content",
+        "doi": "10.21203/rs.3.rs-3861673/v1"
+      },
+      {
+        "title": "2dGBH: Two-dimensional group Benjamini\u2013Hochberg procedure for false discovery rate control in two-way multiple testing of genomic data",
+        "authors": [
+          [
+            "Yang",
+            "Lu"
+          ],
+          [
+            "Wang",
+            "Pei"
+          ],
+          [
+            "Chen",
+            "Jun"
+          ]
+        ],
+        "n_authors": 3,
+        "container": "Bioinformatics",
+        "volume": "40",
+        "issue": "2",
+        "page": null,
+        "article_number": "btae035",
+        "year": 2024,
+        "type": "journal-article",
+        "doi": "10.1093/bioinformatics/btae035"
+      }
+    ]
+  }
+}

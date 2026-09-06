@@ -1,0 +1,21 @@
+{
+  "reliability_estimator": "SD of model prediction across held-out seeds",
+  "leakage": "prediction-only; no observation/error/label used",
+  "fractions": [
+    0.1,
+    0.2,
+    0.3,
+    0.5,
+    1.0
+  ],
+  "fdps": [
+    0.25,
+    0.5,
+    0.75,
+    0.9
+  ],
+  "n_rows_used": 2601000,
+  "coverage_pct": 93.2258064516129,
+  "n_perturbations_with_ge2_seeds": 101,
+  "bootstrap_unit": "perturbation within seed"
+}

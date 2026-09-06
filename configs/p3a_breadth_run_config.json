@@ -1,0 +1,13 @@
+{
+  "experiment": "P3-A* response breadth confirmatory",
+  "date": "2026-09-06 12:29:17",
+  "hypothesis_H1": "breadth is positively associated with model-vs-baseline advantage after controlling for magnitude",
+  "primary_outcomes": [
+    "advantage_vs_no_change",
+    "advantage_vs_additive_model"
+  ],
+  "baselines_kept_separate": true,
+  "breadth_definition_fixed": true,
+  "thresholds_explored": 1,
+  "elapsed_s": 208.3
+}

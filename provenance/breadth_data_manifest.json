@@ -1,0 +1,37 @@
+{
+  "source_table": "experiments/p3b/outputs/analysis_table.parquet",
+  "dataset": "norman_from_scfoundation (Ahlmann-Eltze Nature Methods 2025 archive)",
+  "n_perturbations": 122,
+  "n_genes": 1000,
+  "n_seeds": 5,
+  "methods": [
+    "additive_model",
+    "cpa",
+    "gears",
+    "geneformer",
+    "no_change",
+    "scbert",
+    "scfoundation",
+    "scgpt",
+    "uce"
+  ],
+  "breadth_definition_source": "experiments/p3a/run_p3a.py lines 50 and 56, copied verbatim",
+  "breadth_formula": "scale = median_abs_deviation(concat(A-ctrl, B-ctrl), scale=\"normal\"); breadth = mean( min(|A-ctrl|, |B-ctrl|) > 2*scale )",
+  "breadth_threshold": "2 x normal-scaled MAD, computed per perturbation over both singles pooled",
+  "magnitude_definition": "RMS(A + B - 2*ctrl)  [PRIMARY control, identical to P3-A effect_magnitude]",
+  "secondary_magnitude_control": "eff_mean = (RMS(A-ctrl) + RMS(B-ctrl))/2  [stricter, reported alongside]",
+  "leakage_audit": {
+    "uses_AB_observed": false,
+    "uses_predictions": false,
+    "uses_prediction_error": false,
+    "uses_interaction_labels": false,
+    "used_as_model_input": false,
+    "note": "breadth is computed only from observed single-perturbation profiles A, B and ctrl"
+  },
+  "statistical_unit": "perturbation; seeds averaged within perturbation for the pooled tests",
+  "n_permutation": 5000,
+  "n_bootstrap": 2000,
+  "cv": "10 repeats of 5-fold, z-scoring fit on train folds only",
+  "multiplicity": "Benjamini-Hochberg across methods within each outcome",
+  "rng_seed": 20260906
+}
