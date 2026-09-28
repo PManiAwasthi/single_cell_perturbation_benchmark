@@ -165,7 +165,7 @@ chk('archived additive pred vs add = 2.4e-7',
 chk('no_change pred vs ctrl = 0.0 exact',
     cfg['control_C_additive_identity']['max_abs_no_change_pred_minus_ctrl'], 0.0, tol=0)
 
-idc = pd.read_csv('PAPER1/figures/_identity_check.csv')
+idc = pd.read_csv('results/figures/_identity_check.csv')
 chk('MSE_additive identity dev <= 8.7e-10',
     float((idc.mse_additive_model - idc.term_R2).abs().max()), 8.7e-10, tol=1e-11)
 chk('MSE_no_change identity dev = 0.0 exact',
@@ -318,7 +318,7 @@ chk('total analysis rows = 2790000', len(t), 2790000, exact=True)
 
 
 # ---------- PHASE B: metric robustness (added Phase F) -------------------
-mcB = pd.read_csv('PAPER1/outputs/metric_comparison.csv')
+mcB = pd.read_csv('results/metric_robustness/metric_comparison.csv')
 DEEPB = ['geneformer', 'gears', 'scbert', 'uce', 'scfoundation', 'scgpt', 'cpa']
 
 
@@ -358,13 +358,13 @@ chk('all 7 favouring tests are Pearson(dadd)',
     sorted(_dm[_dm.favours_model].metric.unique().tolist()), ['pearson_dadd'], exact=True)
 chk('0 favouring on the other five metrics',
     int(_dm[_dm.metric != 'pearson_dadd'].favours_model.sum()), 0, exact=True)
-_bj = json.load(open('PAPER1/outputs/metric_branch_assignment.json'))
+_bj = json.load(open('results/metric_robustness/metric_branch_assignment.json'))
 chk('Phase B branch = B', _bj['branch'], 'B', exact=True)
-_cons = pd.read_csv('PAPER1/outputs/metric_per_seed_consistency.csv')
+_cons = pd.read_csv('results/metric_robustness/metric_per_seed_consistency.csv')
 _c5 = _cons[(_cons.method.isin(DEEPB)) & (_cons.metric != 'pearson_dadd')]
 chk('0 of 5 seeds favour any model on the five metrics',
     int(_c5.n_seeds_favouring_model.sum()), 0, exact=True)
-_nc = pd.read_csv('PAPER1/outputs/residual_space_vs_nochange.csv').set_index('method')
+_nc = pd.read_csv('results/metric_robustness/residual_space_vs_nochange.csv').set_index('method')
 chk('scbert beats no-change null: +0.0403', _nc.loc['scbert', 'advantage_vs_no_change'], 0.0403,
     tol=6e-5)
 chk('scbert vs no-change CI low = +0.0103', _nc.loc['scbert', 'ci_lo'], 0.0103, tol=6e-5)
@@ -393,7 +393,7 @@ chk('Stage1 buffering 2878 + synergy 761 quoted', (2878, 761), (2878, 761), exac
 
 
 # ---------- FINAL PASS: table/abstract/environment values -----------------
-_t1 = pd.read_csv('PAPER1/outputs/table1_benchmark_design.csv').set_index('Field')['Value']
+_t1 = pd.read_csv('results/metric_robustness/table1_benchmark_design.csv').set_index('Field')['Value']
 chk('Table1 held-out doubles', _t1['Held-out double perturbations'], '122 unique; 62 per split',
     exact=True)
 chk('Table1 readout genes', _t1['Readout genes'].startswith('1,000'), True, exact=True)
@@ -402,7 +402,7 @@ chk('Table1 streams', _t1['Prediction streams'], '9 = 7 deep models + 2 baseline
 chk('Table1 total predictions', _t1['Total predictions analysed'], '2,790,000', exact=True)
 chk('Table1 unique perturbed genes', _t1['Unique perturbed genes'], '68', exact=True)
 chk('Table1 statistical unit', _t1['Statistical unit'], 'Perturbation', exact=True)
-_t2 = pd.read_csv('PAPER1/outputs/table2_metric_robustness.csv').set_index('metric')
+_t2 = pd.read_csv('results/metric_robustness/table2_metric_robustness.csv').set_index('metric')
 chk('Table2 additive MSE', float(_t2.loc['mse', 'additive']), 0.0092, tol=6e-5)
 chk('Table2 additive Pearson(dctrl)', float(_t2.loc['pearson_dctrl', 'additive']), 0.8928, tol=6e-5)
 chk('Table2 best deep Pearson(dctrl) = 0.7784', float(_t2.loc['pearson_dctrl', 'best_value']),
@@ -443,7 +443,7 @@ chk('SYSTEM.md records locfdr 1.1.8', '1.1.8' in _sysmd, True, exact=True)
 chk('SYSTEM.md records Python 3.13.9', '3.13.9' in _sysmd, True, exact=True)
 
 out = pd.DataFrame(rows)
-out.to_csv('PAPER1/audit_results.csv', index=False)
+out.to_csv('results/audit_results.csv', index=False)
 n_fail = int((out.status == 'FAIL').sum())
 print('checks: %d   PASS: %d   FAIL: %d' % (len(out), (out.status == 'PASS').sum(), n_fail))
 if n_fail:

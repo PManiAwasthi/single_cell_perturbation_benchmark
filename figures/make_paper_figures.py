@@ -17,9 +17,9 @@ from scipy import stats
 P3B, P5, P3A, P3AS, P4 = ('experiments/p3b/outputs/', 'experiments/p5/outputs/',
                           'experiments/p3a/outputs/', 'experiments/p3a_breadth/outputs/',
                           'experiments/p4_conditional/outputs/')
-F = 'PAPER1/figures/'
+F = 'results/figures/'
 os.makedirs(F, exist_ok=True)
-plt.rcParams.update({'figure.dpi': 200, 'font.size': 7.5, 'axes.grid': True, 'grid.alpha': .22,
+plt.rcParams.update({'figure.dpi': 200, 'savefig.dpi': 600, 'font.size': 7.5, 'axes.grid': True, 'grid.alpha': .22,
                      'grid.linewidth': .5, 'axes.spines.top': False, 'axes.spines.right': False,
                      'axes.linewidth': .7, 'xtick.major.width': .7, 'ytick.major.width': .7,
                      'legend.frameon': False, 'font.family': 'DejaVu Sans'})
@@ -27,7 +27,7 @@ plt.rcParams.update({'figure.dpi': 200, 'font.size': 7.5, 'axes.grid': True, 'gr
 # ---- locked naming / ordering -------------------------------------------
 NAME = {'additive_model': 'Additive', 'no_change': 'No-change', 'geneformer': 'Geneformer',
         'gears': 'GEARS', 'scgpt': 'scGPT', 'scfoundation': 'scFoundation', 'scbert': 'scBERT',
-        'uce': 'UCE', 'cpa': 'CPA', 'additive_plus_loo_residual': 'Additive + LOO residual'}
+        'uce': 'UCE', 'cpa': 'CPA', 'additive_plus_loo_residual': 'LOO per-gene mean (transductive)'}
 ORD = ['geneformer', 'gears', 'scbert', 'uce', 'scfoundation', 'scgpt', 'cpa']       # deep models
 ORD_ALL = ['additive_model'] + ORD + ['no_change']
 STY = {'geneformer': ('o', '-', '#1f4e79'), 'gears': ('s', '-', '#c0504d'),
@@ -48,6 +48,14 @@ def panel(ax, letter, dx=-0.16, dy=1.06):
     ax.text(dx, dy, letter, transform=ax.transAxes, fontsize=10, fontweight='bold', va='top')
 
 
+os.makedirs(F, exist_ok=True)
+
+
+def save(fig, name):
+    for ext in ('png', 'pdf'):
+        fig.savefig(F + name + '.' + ext, bbox_inches='tight')
+
+
 # ---- shared data ---------------------------------------------------------
 res = pd.read_csv(P4 + 'residual_summary.csv')
 mv = pd.read_csv(P4 + 'model_vs_additive.csv')
@@ -58,81 +66,6 @@ sd4 = pd.read_csv(P4 + 'residual_per_seed.csv')
 mm4 = pd.read_csv(P4 + 'residual_matched_total.csv')
 N = len(res)
 Q = ['R%d' % (i + 1) for i in range(5)]
-
-# =========================================================================
-# FIGURE 1 - evaluation framework and structural decomposition
-# =========================================================================
-fig = plt.figure(figsize=(7.2, 4.6))
-gs = fig.add_gridspec(2, 3, height_ratios=[1.0, 1.0], hspace=.52, wspace=.36)
-
-# A: schematic
-ax = fig.add_subplot(gs[0, :2]); ax.axis('off'); panel(ax, 'a', dx=-.03, dy=1.02)
-ax.set_xlim(0, 10); ax.set_ylim(0, 4.2)
-lv = {'ctrl': 0.55, 'A': 1.5, 'B': 1.15, 'add': 2.1, 'AB': 2.95}
-xs = {'ctrl': 0.7, 'A': 2.1, 'B': 3.1, 'add': 5.0, 'AB': 7.2}
-for k, lab, col in [('ctrl', r'$Y_{ctrl}$', '#999999'), ('A', r'$Y_A$', '#4878a8'),
-                    ('B', r'$Y_B$', '#4878a8'), ('add', r'$Y_A+Y_B-Y_{ctrl}$', '#000000'),
-                    ('AB', r'$Y_{AB}$', '#c0504d')]:
-    ax.add_patch(Rectangle((xs[k] - .38, 0), .76, lv[k], fc=col, ec='none',
-                           alpha=.35 if k != 'add' else .18))
-    ax.plot([xs[k] - .38, xs[k] + .38], [lv[k]] * 2, color=col, lw=1.6)
-    ax.text(xs[k], -.28, lab, ha='center', fontsize=7)
-ax.plot([xs['add'] - .38, xs['AB'] + .38], [lv['add']] * 2, color='k', lw=.7, ls='--')
-ax.annotate('', xy=(xs['AB'] + .62, lv['AB']), xytext=(xs['AB'] + .62, lv['add']),
-            arrowprops=dict(arrowstyle='<->', lw=1.3, color='#c0504d'))
-ax.text(xs['AB'] + .78, (lv['AB'] + lv['add']) / 2, r'$R$' + '\nresidual', fontsize=7,
-        color='#c0504d', va='center')
-ax.annotate('', xy=(xs['AB'] - .62, lv['AB']), xytext=(xs['AB'] - .62, 0),
-            arrowprops=dict(arrowstyle='<->', lw=1.1, color='#666666'))
-ax.text(xs['AB'] - 1.5, lv['AB'] / 2, r'$T$' + '\ntotal', fontsize=7, color='#555555', va='center')
-ax.text(5.0, 3.72, r'$R = Y_{AB}-(Y_A+Y_B-Y_{ctrl})$      $T = Y_{AB}-Y_{ctrl}$',
-        fontsize=7.6, ha='center')
-ax.text(5.0, 3.25, r'$\mathrm{MSE_{additive}} \equiv \overline{R^2}$        '
-                   r'$\mathrm{MSE_{no\text{-}change}} \equiv \overline{T^2}$',
-        fontsize=7.6, ha='center', color='#1f4e79')
-
-# B: identity verification -- OBSERVED baseline MSE (from predictions) vs decomposition term
-ax = fig.add_subplot(gs[0, 2]); panel(ax, 'b')
-idc = pd.read_csv(F + '_identity_check.csv')
-ax.scatter(idc.term_R2, idc.mse_additive_model, s=8, facecolors='none', edgecolors='#1f4e79',
-           marker='o', lw=.6, label=r'Additive vs $\overline{R^2}$')
-ax.scatter(idc.term_T2, idc.mse_no_change, s=8, facecolors='none', edgecolors='#c0504d',
-           marker='^', lw=.6, label=r'No-change vs $\overline{T^2}$')
-lim = [min(idc.term_R2.min(), idc.term_T2.min()) * .7,
-       max(idc.term_R2.max(), idc.term_T2.max()) * 1.4]
-ax.plot(lim, lim, 'k--', lw=.7, zorder=0)
-ax.set(xscale='log', yscale='log', xlim=lim, ylim=lim,
-       xlabel='decomposition term', ylabel='observed baseline MSE')
-ax.set_title('Baseline error IS the decomposition\nterm (max dev. 8.7e-10; 0.0 exact)', fontsize=7.5)
-ax.legend(fontsize=5.8, loc='upper left')
-
-# C: residual fraction
-ax = fig.add_subplot(gs[1, 0]); panel(ax, 'c')
-ax.hist(res.residual_fraction, bins=22, color='#4878a8', ec='w', lw=.4)
-ax.axvline(res.residual_fraction.median(), color='k', ls='-', lw=1.2)
-ax.axvline(1.0, color='#c0504d', ls=':', lw=1.1)
-ax.set(xlabel=r'$\mathrm{RMS}(R)\,/\,\mathrm{RMS}(T)$', ylabel='perturbations')
-ax.set_title('Residual is a large share of\nthe response (median %.3f)' % res.residual_fraction.median(),
-             fontsize=7.5)
-
-# D: residual vs total
-ax = fig.add_subplot(gs[1, 1]); panel(ax, 'd')
-rvm = pd.read_csv(P4 + 'residual_vs_magnitude.csv').iloc[0]
-ax.scatter(res.total_rms, res.residual_rms, s=9, c='#4878a8', marker='o', alpha=.8)
-lim = [0, res.total_rms.max() * 1.05]
-ax.plot(lim, lim, 'k--', lw=.7)
-ax.set(xlabel=r'total magnitude $\mathrm{RMS}(T)$', ylabel=r'residual $\mathrm{RMS}(R)$', xlim=lim)
-ax.set_title(r'$\rho$=%.2f [%.2f, %.2f]' % (rvm.spearman, rvm.boot_lo, rvm.boot_hi) +
-             '\nnot a proxy for response size', fontsize=7.5)
-
-# E: residual magnitude distribution
-ax = fig.add_subplot(gs[1, 2]); panel(ax, 'e')
-ax.hist(res.residual_rms, bins=22, color='#c0504d', ec='w', lw=.4)
-ax.axvline(res.residual_rms.median(), color='k', lw=1.2)
-ax.set(xlabel=r'$\mathrm{RMS}(R)$', ylabel='perturbations')
-ax.set_title('Residual magnitude\n(median %.4f, n=%d)' % (res.residual_rms.median(), N), fontsize=7.5)
-fig.savefig(F + 'Figure1_framework_decomposition.png', bbox_inches='tight')
-plt.close(fig)
 
 # =========================================================================
 # FIGURE 2 - deep models do not outperform the additive baseline
@@ -170,9 +103,11 @@ for i, m in enumerate(show2):
     ax.plot([x.min(), x.max()], [i, i], color='#999', lw=.8, zorder=1)
 ax.axvline(0, color='k', lw=1.1)
 ax.set(yticks=range(len(show2)), yticklabels=[NAME[m] for m in show2],
-       xlabel='mean advantage per seed', xlim=(-0.026, 0.004))
+       xlabel='mean advantage per split', xlim=(-0.026, 0.004))
 ax.set_ylim(-1.0, len(show2) - .45)
-ax.set_title('0 of 35 model $\\times$ seed\ncombinations is positive', fontsize=7.8, pad=7)
+ax.set_title('0 of 35 model $\\times$ split\ncombinations is positive', fontsize=7.8, pad=7)
+ax.text(-0.0255, len(show2) - 1, 'off scale (%.2f to %.2f)' % (sd4[sd4.method == 'cpa'].mean_advantage.min(),
+        sd4[sd4.method == 'cpa'].mean_advantage.max()), fontsize=5.4, va='center', color='#555')
 
 # C: fraction of perturbations beating additive
 ax = fig.add_subplot(gs[0, 2]); panel(ax, 'c')
@@ -186,7 +121,7 @@ ax.set(yticks=range(len(show2)), yticklabels=['' for _ in show2],
        xlabel='% of 122 perturbations\nbeating additive', xlim=(0, 62))
 ax.set_ylim(-1.0, len(show2) - .45)
 ax.set_title('A minority in\nevery case', fontsize=7.8, pad=7)
-fig.savefig(F + 'Figure2_model_vs_additive.png', bbox_inches='tight')
+save(fig, 'Figure2_model_vs_additive')
 plt.close(fig)
 
 # =========================================================================
@@ -224,7 +159,7 @@ ax.axhline(50, color='k', ls='--', lw=.8)
 ax.set(xticks=range(5), xticklabels=Q, xlabel='residual-magnitude quintile',
        ylabel='% perturbations beating additive', ylim=(-3, 90))
 ax.set_title('Geneformer reaches 64% at R5', fontsize=7.6, pad=7)
-fig.savefig(F + 'Figure3_residual_regimes.png', bbox_inches='tight')
+save(fig, 'Figure4_residual_regimes')
 plt.close(fig)
 
 # =========================================================================
@@ -258,10 +193,9 @@ ax.barh(y + .2, gl.loc[ms2, 'mse'], .4, color='#a8c4dc', ec='k', lw=.4, hatch='/
 ax.axvline(0, color='k', lw=1.1)
 ax.set(yticks=y, yticklabels=[NAME[m] for m in ms2],
        xlabel=r'$\mathrm{MSE_{additive}}-\mathrm{MSE_{model}}$')
-ax.set_title('Only Geneformer beats additive\nwhere additivity fails', fontsize=7.5, pad=7)
+ax.set_title('Advantage on each gene set\n(per-split error, 95% CI)', fontsize=7.5, pad=7)
 ax.set_ylim(-1.05, len(ms2) - .4)
 ax.legend(fontsize=5.8, loc='lower left', bbox_to_anchor=(0.0, -0.03))
-ax.text(-0.0245, 0.55, '+0.0089\n[+0.0038, +0.0142]', fontsize=5.8, color='#c0504d', va='center')
 
 ax = fig.add_subplot(gs[0, 2]); panel(ax, 'c', dx=-.30)
 gain = ga.loc['geneformer', 'mse'] * 0.2
@@ -271,12 +205,14 @@ bars = [gain, loss, gain + loss]
 ax.bar(range(3), bars, .58, color=['#2e7d32', '#c0504d', '#333333'], ec='k', lw=.5)
 ax.axhline(0, color='k', lw=1.1)
 for i, v in enumerate(bars):
-    ax.text(i, v + (.00022 if v > 0 else -.00028), '%+.4f' % v, ha='center', fontsize=6.2,
+    ax.text(i, v + (.00025 if v > 0 else -.00025), '%+.4f' % v, ha='center', fontsize=6.2,
             va='bottom' if v > 0 else 'top')
+lo_, hi_ = min(bars + [0]), max(bars + [0])
 ax.set(xticks=range(3), xticklabels=['top\n20%', 'other\n80%', 'net'],
-       ylabel='contribution to advantage', ylim=(-0.0032, 0.0026))
-ax.set_title('Geneformer loses the trade\n(overall %+.5f)' % net, fontsize=7.5, pad=7)
-fig.savefig(F + 'Figure4_geneformer_exception.png', bbox_inches='tight')
+       ylabel='contribution to advantage', ylim=(lo_ * 1.3 - 5e-4, max(hi_ * 1.6, 1e-3)))
+assert abs((gain + loss) - net) < 1e-9, 'gene-set contributions must sum to the overall advantage'
+ax.set_title('Geneformer: contributions\n(overall %+.5f)' % net, fontsize=7.5, pad=7)
+save(fig, 'Figure3_geneformer_gene_split')
 plt.close(fig)
 
 # =========================================================================
@@ -296,7 +232,8 @@ v = [syn.loc[m, 'roc_auc'] for m in ms3]
 ax.barh(range(len(ms3)), v, .62, color=[STY[m][2] for m in ms3], ec='k', lw=.4)
 ax.axvline(es, color='#c0504d', lw=1.5)
 ax.axvline(0.5, color='k', ls='--', lw=.8)
-ax.text(es + .008, 2.2, 'effect size only\n(no model) %.3f' % es, fontsize=5.8, color='#c0504d')
+ax.text(es - .01, len(ms3) - 1.2, 'effect size only\n(no model) %.3f' % es, fontsize=5.6,
+        color='#c0504d', ha='right', va='center')
 ax.set(yticks=range(len(ms3)), yticklabels=[NAME[m] for m in ms3], xlim=(0.2, 0.82),
        xlabel='Synergy ROC-AUC')
 ax.set_title('No model beats a model-free\neffect-size score', fontsize=7.5)
@@ -322,9 +259,12 @@ ax.barh(range(len(ms5)), e.values, .62, color=[STY[m][2] for m in ms5], ec='k', 
         xerr=[e.values - bc.loc[ms5, 'enr_ci_low'].values,
               bc.loc[ms5, 'enr_ci_high'].values - e.values],
         error_kw=dict(lw=.7, capsize=1.6))
-ax.axvline(6.59, color='#c0504d', lw=1.5)
+es_enr = mf[(mf.control == 'effect_size_only') & (mf.target == 'is_synergy')].enrichment_at_N.iloc[0] \
+    if 'enrichment_at_N' in mf.columns else 6.59
+ax.axvline(es_enr, color='#c0504d', lw=1.5)
 ax.axvline(1, color='k', ls='--', lw=.8)
-ax.text(6.9, 1.6, 'effect size\nonly 6.59', fontsize=5.8, color='#c0504d')
+ax.text(es_enr + .6, len(ms5) - 1.3, 'effect size only %.2f' % es_enr, fontsize=5.6, color='#c0504d',
+        va='center')
 ax.set(yticks=range(len(ms5)), yticklabels=[NAME[m] for m in ms5], xlabel='Synergy enrichment@N')
 ax.set_title('The one model-specific positive\n(bootstrap over perturbations)', fontsize=7.5)
 
@@ -369,7 +309,7 @@ ax.axvline(0, color='k', lw=1.1)
 ax.set(yticks=y, yticklabels=[NAME[m] for m in ms6], xlabel=r'Spearman $\rho$')
 ax.set_title('Efficiency and breadth do not\nsurvive as model-quality signals', fontsize=7.5)
 ax.legend(fontsize=5.2, loc='upper left', bbox_to_anchor=(0.0, -0.28), ncol=2)
-fig.savefig(F + 'Figure5_candidate_explanations.png', bbox_inches='tight')
+save(fig, 'Figure5_candidate_explanations')
 plt.close(fig)
 
 print('main figures written to', F)

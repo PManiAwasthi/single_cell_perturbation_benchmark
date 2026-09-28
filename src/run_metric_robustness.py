@@ -7,7 +7,7 @@ import json, os, time
 import numpy as np, pandas as pd
 from scipy import stats
 
-OUT = 'PAPER1/outputs'
+OUT = 'results/metric_robustness'
 os.makedirs(OUT, exist_ok=True)
 RNG = np.random.default_rng(20260906)          # same seed as P4
 NBOOT = 2000
@@ -191,7 +191,7 @@ if len(fav_detail):
 
 json.dump(dict(
     phase='B - metric robustness', date=time.strftime('%Y-%m-%d %H:%M:%S'),
-    spec='PAPER1/phaseB_prereg.md', source='experiments/p3b/outputs/analysis_table.parquet',
+    spec='configs/phaseB_preregistration.md', source='experiments/p3b/outputs/analysis_table.parquet',
     predictions_modified=False, new_models=0, new_data=0, thresholds_tuned=0,
     metrics=MET, statistical_unit='perturbation', n_perturbations=int(N),
     n_bootstrap=NBOOT, rng_seed=20260906,

@@ -1,0 +1,17 @@
+{
+  "n_tests": 42,
+  "n_favouring_model": 7,
+  "favouring_by_metric": {
+    "mae": 0,
+    "mse": 0,
+    "pearson_dadd": 7,
+    "pearson_dctrl": 0,
+    "r2_dadd": 0,
+    "r2_dctrl": 0
+  },
+  "branch": "B",
+  "n_perturbations": 122,
+  "bootstrap": "perturbation, 2000 resamples",
+  "primary_endpoint": "MSE (unchanged)",
+  "note": "favours_model requires the 95% CI of advantage-vs-additive to lie strictly above zero"
+}

@@ -1,0 +1,19 @@
+[23:14:06] loading archived predictions (unmodified)
+[23:14:06] rows=2790000 methods=['additive_model', 'cpa', 'gears', 'geneformer', 'no_change', 'scbert', 'scfoundation', 'scgpt', 'uce']
+[23:14:06] computing six metrics per (method, seed, perturbation)
+[23:14:09] per (method,seed,pert) rows=2790
+[23:14:09] n perturbations = 122
+[23:14:09] bootstrap over perturbations (2000 resamples)
+[23:14:11] per-seed consistency
+[23:14:11] Tier 3: re-presenting the existing |R| gene split (no re-derivation)
+[23:14:11] assigning pre-registered branch
+[23:14:11] branch = B (7 of 42 deep-model tests favour the model)
+[23:14:11] tests favouring a deep model:
+      metric       method  advantage_vs_additive    ci_lo    ci_hi
+pearson_dadd          cpa               0.275870 0.244319 0.310316
+pearson_dadd        gears               0.427577 0.390702 0.464757
+pearson_dadd   geneformer               0.400103 0.360316 0.439239
+pearson_dadd       scbert               0.422582 0.367602 0.476458
+pearson_dadd scfoundation               0.378824 0.336771 0.421574
+pearson_dadd        scgpt               0.378594 0.320198 0.436872
+pearson_dadd          uce               0.422596 0.367656 0.476463

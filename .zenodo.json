@@ -1,0 +1,27 @@
+{
+  "title": "single_cell_perturbation_benchmark v1.1.0: analysis code for 'Deep-model predictions add no measurable information beyond a single-perturbation-based residual corrector on a CRISPRa double-perturbation benchmark'",
+  "upload_type": "software",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Awasthi, Prakashmani",
+      "orcid": "0009-0009-7713-3534",
+      "affiliation": "Shri Shankaracharya Institute of Professional Management and Technology, Raipur, India"
+    }
+  ],
+  "description": "Analysis code, frozen derived tables and figure scripts. Re-analyses archived predictions (Zenodo 16092690); no model is retrained and no new data are generated.",
+  "keywords": [
+    "perturbation prediction",
+    "Perturb-seq",
+    "benchmarking",
+    "genetic interaction",
+    "additive baseline"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.16092690",
+      "relation": "isDerivedFrom",
+      "scheme": "doi"
+    }
+  ]
+}

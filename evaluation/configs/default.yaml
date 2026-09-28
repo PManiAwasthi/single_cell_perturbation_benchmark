@@ -1,0 +1,44 @@
+# perturb-eval default configuration
+metric_version: "0.1.0"
+
+thresholds:
+  source: "R locfdr 1.1-8, nulltype=1, seed=1"   # authoritative; see stage1/r_reference
+  upper: 0.2017037
+  lower: -0.2138857
+  fdr: 0.05
+
+reporting:
+  always_report_together: [aggregate_pearson_delta, macro_per_gene_pearson_delta]
+  target_gene: [included, excluded]              # both, always
+
+macro_per_gene:
+  min_perturbations: 3
+  require_variance: true
+
+effect_size:
+  measure: l2                                    # recorded in every report
+  n_bins: 10
+
+distributional:
+  primary: [mmd2, local_e_distance]
+  wasserstein_allowed: false                     # documented high-dim failure modes
+  min_cells: {mmd2: 25, e_distance: 25, frechet: 50}
+
+bootstrap:
+  n_boot: 1000
+  alpha: 0.05
+  resampling_unit: perturbation                  # never 'cell' without justification
+
+controls:
+  shuffled_prediction_repeats: 10
+  degrade_threshold: 0.5
+  planted_prevalence: 0.05
+  planted_magnitude: 1.0
+
+synergy:
+  fdr_sweep: [0.01, 0.05, 0.10]
+  matched_fdp_report: [0.05, 0.10, 0.25, 0.50]
+  classes: [Synergy, Buffering]
+
+leakage:
+  strict: true

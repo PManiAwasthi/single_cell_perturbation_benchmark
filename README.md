@@ -1,200 +1,133 @@
-# An evaluation decomposition for deep single-cell perturbation-response models
+# Information beyond single perturbations in deep combinatorial perturbation models
 
-Analysis code and derived results for the study *"What does it mean to outperform an additive
-baseline? An evaluation decomposition for deep single-cell perturbation-response models."*
+Analysis code, frozen derived tables and figure scripts for the study
 
-All analyses operate on **publicly deposited, archived prediction artifacts**. No models are trained
-and no new experimental data are generated.
+> **Deep-model predictions add no measurable information beyond a single-perturbation-based residual
+> corrector on a CRISPRa double-perturbation benchmark** (P. Awasthi; submitted).
 
----
+All analyses operate on **publicly deposited, archived prediction artifacts** (Ahlmann-Eltze et al.,
+Nature Methods 2025; Zenodo record 16092690). No model is trained or retrained and no new experimental
+data are generated.
 
-## What this study does
-
-For a double perturbation, the additive expectation built from the observed single-perturbation
-responses,
-
-```
-Y_add = Y_A + Y_B - Y_ctrl
-```
-
-defines a natural baseline. Its mean squared error is exactly the mean squared non-additive
-residual,
-
-```
-R = Y_AB - Y_add        MSE_additive = mean(R^2)
-T = Y_AB - Y_ctrl       MSE_no-change = mean(T^2)
-```
-
-both verified numerically here. "Outperforming the additive baseline" therefore conflates four
-distinct estimands, which this code evaluates separately:
-
-| | Estimand | Question | Metrics |
-|---|---|---|---|
-| **E1** | Overall prediction error | How close is the predicted profile to the observed one? | MSE, MAE |
-| **E2** | Control-relative response | Does the model predict the change from control? | Pearson(Δctrl), R²(Δctrl) |
-| **E3** | Additive-residual error | Does the model reduce the error remaining after additive composition? | R²(Δadd) |
-| **E4** | Residual-space shape | Does the predicted deviation from `Y_add` match the shape of `R`? | Pearson(Δadd) |
-
-Seven deep models and two baselines are evaluated on 122 held-out double perturbations across five
-splits, with the **perturbation as the statistical unit** throughout.
+**Archived release:** v1.1.0 — Zenodo DOI: `[TO BE INSERTED AFTER THE ZENODO RELEASE]`
 
 ---
+
+## What the study does
+
+For a double perturbation AB with measured singles A, B and control,
+
+```
+Y_add = Y_A + Y_B - Y_ctrl        additive expectation
+R     = Y_AB - Y_add              non-additive residual      MSE(additive)  == mean(R^2)
+T     = Y_AB - Y_ctrl             total response             MSE(no-change) == mean(T^2)
+```
+
+The code (i) evaluates seven deep models against four estimands (overall error, control-relative
+response, residual-error reduction, residual-shape agreement) with null references; (ii) fits a
+corrector that uses only single-perturbation-derived features (C3) and a matched corrector that also
+receives one model's predictions (C1), to bound the information the model adds; and (iii) runs
+stricter dependence and sensitivity controls. C3 and C1 are diagnostics, not deployable predictors.
+The statistical unit is the perturbation (n = 122), each averaged over the splits in which it was
+held out.
 
 ## Repository layout
 
 ```
-paper1-perturbation-benchmark/
-├── README.md                  this file
-├── LICENSE                    MIT
-├── CITATION.cff               citation metadata
-├── environment.yml            conda environment (Python analysis)
-├── environment_R.yml          conda environment (R reference implementation only)
-├── requirements.txt           pinned Python versions
-├── SYSTEM.md                  OS / hardware / interpreter versions as executed
-│
-├── src/
-│   └── run_metric_robustness.py    metric robustness across E1–E4
-│
-├── experiments/
-│   ├── stage1/                benchmark reproduction; R reference implementation
-│   ├── p3b/                   interaction / synergy detection
-│   ├── p5/                    prediction reliability
-│   ├── p3a/                   perturbation efficiency (+ Replogle proxy check)
-│   ├── p3a_breadth/           response breadth (confirmatory)
-│   └── p4/                    residual / non-additivity decomposition
-│
-├── figures/                   figure-generation scripts and rendered figures
-├── tables/
-│   ├── make_table2_and_supp.py
-│   └── derived/               all derived summary tables (64 CSVs)
-├── configs/                   run configurations, seeds, pre-registration
-├── provenance/                dataset manifests, checksums, verified reference metadata
-├── audits/                    automated consistency audit and reference verification
-├── scripts/                   per-experiment figure scripts
-└── data/                      instructions for obtaining the primary archives
+README.md  LICENSE (MIT)  CITATION.cff  .zenodo.json  requirements.txt  environment.yml  environment_R.yml  SYSTEM.md
+data/README.md                       how to obtain and convert the primary archive (not redistributed)
+evaluation/                          metric harness used by p3b/p5 (perturb_eval; tests in evaluation/tests)
+experiments/stage1/                  R: reference reproduction of the benchmark classifier; archive conversion
+experiments/p3b/                     interaction / synergy detection                -> outputs/*.csv
+experiments/p5/                     prediction reliability                         -> outputs/*.csv
+experiments/p3a/                     perturbation efficiency (+ Replogle proxy)     -> outputs/*.csv
+experiments/p3a_breadth/             response breadth                               -> outputs/*.csv
+experiments/p4_conditional/          residual decomposition, quintiles, gene split  -> outputs/*.csv
+src/run_metric_robustness.py         metric robustness across E1-E4                 -> results/metric_robustness/
+analysis/sufficiency/                Section 3.9: C3, C1, scale corrections, nulls  -> results/sufficiency/
+figures/                             figure scripts                                 -> results/figures/
+tables/make_table2_and_supp.py       legacy table helper (v1.0.0 manuscript)
+audits/                              legacy numerical audit of the v1.0.0 manuscript; reference checks
+configs/                             run configurations, seeds, pre-registration
+provenance/                          dataset manifests, checksums, verified reference metadata
 ```
 
----
+Derived tables (all CSV/JSON outputs) are committed, so every figure can be regenerated without the
+primary archive. Large intermediates (`*.parquet`, `results/sufficiency/_cache.npz`) are regenerated.
 
-## Quick start
+## Inputs
+
+| Input | Where it comes from | Used by |
+|---|---|---|
+| `double_perturbation_results_predictions.RDS`, `..._parameters.RDS` | Zenodo 16092690 (md5 in `data/README.md`) | `experiments/stage1/convert_predictions.R` |
+| `data/ahlmann_eltze/ground_truth_wide.tsv.gz`, `model_predictions_heldout.tsv.gz` | produced by `convert_predictions.R` | `analysis/sufficiency/*`, `experiments/p3b/run_p3b.py` |
+| `experiments/p3b/outputs/analysis_table.parquet` (2 790 000 rows) | produced by `run_p3b.py` | p3a, p3a_breadth, p4, metric robustness |
+| `replogle_k562_essential.zip` (optional) | Harvard Dataverse datafile 7458695 | `experiments/p3a/inspect_replogle.py` only |
+
+The data directory can be overridden for the Section 3.9 analyses with `PERTURB_DATA=/path/to/ahlmann_eltze`.
+
+## Running the pipeline
+
+Run every command from the repository root.
 
 ```bash
-# 1. Environment
-conda env create -f environment.yml
-conda activate paper1-perturbation-eval
-
-# R is needed ONLY to reproduce the reference interaction classifier
+conda env create -f environment.yml && conda activate paper1-perturbation-eval
+# (R only for the reference classifier / archive conversion)
 conda env create -f environment_R.yml
 
-# 2. Obtain the benchmark archive (not redistributed here; permanently deposited)
-#    Zenodo record 16092690
-#      double_perturbation_results_predictions.RDS
-#      double_perturbation_results_parameters.RDS
-
-# 3. Verify checksums BEFORE analysis
-md5sum double_perturbation_results_predictions.RDS
-# expected: 8d37871d0a442f721e2c3c7d22efffbe
-md5sum double_perturbation_results_parameters.RDS
-# expected: 16a800b188229f8457571a416c35921c
-
-# 4. Reference audit (R) — must reproduce 5,035 interactions / 124,000 observations
-Rscript experiments/stage1/reproduce_locfdr.R <path-to>/suppl-qqplot.xlsx experiments/stage1/output
-
-# 5. Convert the archive to the neutral analysis format
-Rscript experiments/stage1/convert_predictions.R
-
-# 6. Main analyses
-python experiments/p3b/run_p3b.py
-python experiments/p3b/run_p3b_controls.py
-python experiments/p5/run_p5.py
-python experiments/p3a/run_p3a.py
-python experiments/p3a/inspect_replogle.py     # optional; needs Dataverse datafile 7458695
-python experiments/p3a_breadth/run_breadth.py
-python experiments/p4/run_p4.py
-python src/run_metric_robustness.py
-
-# 7. Figures and tables
-python figures/make_paper_figures.py
-python figures/make_figure1_v2.py
-python figures/make_supp_metric_fig.py
-python tables/make_table2_and_supp.py
-
-# 8. Consistency audit — must report 306/306 PASS
-python audits/audit_numbers.py
+bash scripts/run_all.sh
 ```
 
----
+`scripts/run_all.sh` runs, in order: archive-dependent experiments (p3b, p5, p3a, p3a_breadth, p4),
+metric robustness, the Section 3.9 analyses (`consolidate.py` -> `attacks.py` -> `sensitivity.py`) and
+all figure scripts. Approximate CPU runtimes on one workstation: p4 1.5 min; metric robustness < 1 min;
+consolidate 15-20 min; attacks 2 min; sensitivity 7 min.
 
-## Analysis sequence
+## Script -> output -> manuscript map
 
-| Order | Stage | Produces |
+| Manuscript item | Script | Output |
 |---|---|---|
-| 1 | **stage1** — benchmark reproduction | 5,035 interactions / 124,000 observations; local-FDR thresholds (upper 0.2017037, lower −0.2138857); Python classifier matches the R reference on 0 mismatches |
-| 2 | **p3b** — interaction detection | Synergy ROC/PR, enrichment, effect-size and within-gene permutation controls |
-| 3 | **p5** — prediction reliability | accuracy vs interaction-detection dissociation |
-| 4 | **p3a** — perturbation efficiency | efficiency stratification, response-magnitude control, Replogle proxy check |
-| 5 | **p3a_breadth** — response breadth | confirmatory test with pre-registered endpoints |
-| 6 | **p4** — residual decomposition | identities, residual characterisation, crossing test, gene-level analysis |
-| 7 | **src/run_metric_robustness.py** | E1–E4 across six metrics; pre-registered before execution |
+| Table 1, Fig. 1 (identities, residual summary) | `experiments/p4_conditional/run_p4.py`; `figures/make_figure1_v2.py` | `experiments/p4_conditional/outputs/identity_check.csv`, `residual_summary.csv`, `residual_vs_magnitude.csv`; `results/figures/Figure1_*` |
+| Table 2, Fig. 2 | `run_p4.py`; `figures/make_paper_figures.py` | `residual_bootstrap.csv`, `residual_partial_correlation.csv`, `residual_per_seed.csv`; `Figure2_*` |
+| Table 3, Fig. S1 | `src/run_metric_robustness.py`; `figures/make_supp_metric_fig.py` | `results/metric_robustness/table2_metric_robustness.csv`, `metric_branch_assignment.json`; `FigureS1_*` |
+| Table 4, Fig. 3, Table S9 | `run_p4.py` (section 6) | `residual_gene_analysis.csv` (per-split, primary), `residual_gene_analysis_ensemble.csv` (secondary), `residual_gene_analysis_by_split.csv`, `residual_matched_total.csv`; `Figure3_*` |
+| Fig. 4 | `run_p4.py`; `make_paper_figures.py` | `residual_quintiles.csv`; `Figure4_*` |
+| Fig. 5 | p3b, p5, p3a, p3a_breadth; `make_paper_figures.py` | `experiments/{p3b,p5,p3a,p3a_breadth}/outputs/*`; `Figure5_*` |
+| Tables 5-6, S1-S4, S6-S7 | `analysis/sufficiency/consolidate.py` | `results/sufficiency/table_S1..S4, S6, S7`, `per_unit_mse.csv` |
+| Table 7, Table S5 | `analysis/sufficiency/attacks.py` | `results/sufficiency/table_S5_robustness.csv` |
+| Table S8 | `analysis/sufficiency/sensitivity.py` | `results/sufficiency/table_S8a..c` |
+| Fig. 6 | `figures/make_figure6.py` | `results/figures/Figure6_*` |
 
-Stages 2–7 depend only on the converted archive from stage 1.
+## Seeds and settings
 
----
+Fold assignment, gradient boosting and subsampling: seed 0 (sensitivity seeds 1-4). Bootstrap: seed 0,
+2000 resamples over the 122 perturbations. Grouped sign-flip permutations: 2000 (Section 3.9);
+5000 for the residual-total correlation (p4, RNG seed 20260906). Gene split for the shuffled-target
+control: seed 1. Leave-perturbed-gene-out control: gene-group seed 0, subsampling seed 1.
+Corrector: `HistGradientBoostingRegressor(max_depth=6, max_iter=300, learning_rate=0.06,
+min_samples_leaf=50, l2_regularization=1.0)`, <= 250 000 gene-level rows per fold, 10 folds grouped by
+perturbation identity.
 
-## Expected outputs
+## Software
 
-**Main figures**
+Python 3.13.9, numpy 2.4.2, pandas 3.0.0, scipy 1.17.0, scikit-learn 1.8.0, matplotlib 3.10.8,
+pyarrow 21.0.0, openpyxl 3.1.5 (exact pins in `requirements.txt`); R 4.4.3 with locfdr 1.1.8 for the
+reference classifier only. CPU only. See `SYSTEM.md`.
 
-| File | Content |
-|---|---|
-| `Figure1_framework_decomposition.png` | Evaluation framework, decomposition, E1–E4; panel f shows the E4-vs-E3 dissociation |
-| `Figure2_model_vs_additive.png` | Overall model performance against the additive baseline |
-| `Figure3_residual_regimes.png` | Performance across residual-magnitude regimes; the crossing test |
-| `Figure4_geneformer_exception.png` | Geneformer's high-\|R\| exception and its weighting dependence |
-| `Figure5_candidate_explanations.png` | Interaction detection, reliability, efficiency, breadth |
-| `FigureS_metric_robustness.png` | Supplementary: metric robustness across E1–E4 |
+## Changes in v1.1.0 (2026-09-27)
 
-**Tables:** `tables/derived/` contains all 64 derived summary tables underlying every figure and
-table, so figures can be regenerated **without** re-downloading the primary archive.
+* Gene-level stratification now uses the per-split error convention used everywhere else; the earlier
+  split-averaged-prediction (ensemble) version is kept as a labelled secondary output.
+* Section 3.9 pipeline added (`analysis/sufficiency/`), including a model-free null for scale
+  corrections, scale-correction geometry, paired contrasts, a leave-perturbed-gene-out control,
+  fold/seed sensitivity and a gene jackknife.
+* The transductive per-gene-mean diagnostic now excludes all split copies of the evaluated
+  perturbation (the earlier 310-unit version included copies of its own residual).
+* rho(residual fraction, total magnitude) and its null are computed on the 122 perturbations.
+* Paths made relative to the repository root; `experiments/p4` renamed `experiments/p4_conditional`;
+  derived tables moved to the paths the scripts read; the orphan identity-check input is now generated.
+* Figures regenerated at 600 dpi with vector PDFs; labels, overlaps and split terminology fixed.
 
----
+## Licence and citation
 
-## Reproducibility notes
-
-- **Perturbation is the statistical unit** throughout. Genes are never treated as independent
-  replicates. The single exception — interaction metrics resampled at perturbation-within-split
-  (310 units) — is stated wherever those numbers appear.
-- **Seeds are fixed.** RNG seed 20260906 for the residual decomposition and the metric-robustness
-  analysis; per-experiment seeds are recorded in `configs/`.
-- **Random tie-breaking is mandatory** for rank-based interaction metrics: the additive baseline
-  produces a constant score by construction, and stable sorting yields a spurious enrichment.
-- **Pre-registration.** `configs/phaseB_preregistration.md` was written before the metric-robustness
-  analysis was executed.
-- **The R implementation is a reference only.** The production evaluation is pure Python and does not
-  depend on R; R is required solely to reproduce the archived interaction classifier
-  (locfdr 1.1.8, `nulltype = 1`, seed 1).
-- **No model was trained.** Repository commit hashes for the external model source code are
-  unavailable — those sources were obtained as release archives without version-control metadata.
-  The analysis uses the archived prediction artifacts, which is what the deposited record provides.
-- **Declared degeneracies.** The no-change baseline has an identically zero control-referenced delta,
-  so its Pearson(Δctrl) is undefined; the additive baseline has an identically zero
-  additive-referenced delta, so its R²(Δadd) is 0 by construction and its Pearson(Δadd) is
-  uninterpretable. These are reported, not concealed, and the no-change baseline is used as the
-  reference for E4.
-
----
-
-## Data
-
-Primary archives are **referenced, not redistributed**. See `data/README.md` for identifiers and
-checksums.
-
-## Reference verification
-
-`provenance/reference_final_metadata.json` holds Crossref publisher-deposited metadata for every
-reference in the manuscript, retrieved by `audits/verify_references.py`. No bibliographic field was
-inferred.
-
-## License
-
-MIT — see `LICENSE`.
+Code: MIT (`LICENSE`). Please cite the article and the archived release (`CITATION.cff`).

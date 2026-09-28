@@ -1,0 +1,24 @@
+  C3, full                                   +0.00321  ( 34.9% of residual variance)
+  C3 without gene identity                   +0.00309  ( 33.5% of residual variance)
+  LOO per-gene mean alone                    +0.00061  (  6.6% of residual variance)
+  Shuffled-target control                    +0.00082  (  9.0% of residual variance)
+  C3 with 25% of calibration perturbations   +0.00227  ( 24.6% of residual variance)
+  C3 with 50% of calibration perturbations   +0.00236  ( 25.7% of residual variance)
+  C3, small model (depth 3, 100 trees)       +0.00267  ( 29.1% of residual variance)
+  C3, ridge regression (linear)              +0.00211  ( 23.0% of residual variance)
+  C3, leave-perturbed-gene-out folds         +0.00278  ( 30.3% of residual variance)
+
+                                 variant     adv   ci_lo   ci_hi  pct_resid_var                                                                              note
+                                C3, full 0.00321 0.00201 0.00464       34.94814                                                                         reference
+                C3 without gene identity 0.00309 0.00186 0.00454       33.54918                                                                memorisation check
+                 LOO per-gene mean alone 0.00061 0.00027 0.00096        6.62121                                                           transductive diagnostic
+                 Shuffled-target control 0.00082 0.00050 0.00114        8.95481                                      floor: preserves per-gene marginal residuals
+C3 with 25% of calibration perturbations 0.00227 0.00098 0.00379       24.64825                                                                                  
+C3 with 50% of calibration perturbations 0.00236 0.00121 0.00373       25.70177                                                                                  
+    C3, small model (depth 3, 100 trees) 0.00267 0.00156 0.00396       29.07798                                                                                  
+           C3, ridge regression (linear) 0.00211 0.00109 0.00323       22.96080                                                                                  
+      C3, leave-perturbed-gene-out folds 0.00278 0.00165 0.00410       30.26863 68 perturbed genes in 10 groups; a double is held out with every gene it contains
+
+real	1m57.588s
+user	0m0.000s
+sys	0m0.015s

@@ -1,0 +1,28 @@
+[23:12:19] loading analysis table
+[23:12:19] rows=2790000 methods=['additive_model', 'cpa', 'gears', 'geneformer', 'no_change', 'scbert', 'scfoundation', 'scgpt', 'uce']
+[23:12:19] Control C: additive identity
+[23:12:20]   {"max_abs_add_minus_ABctrl": 0.0, "max_abs_error_minus_AB_add": 1.9498291869979312e-14, "max_abs_additive_model_pred_minus_add": 2.3841859064788196e-07, "max_abs_no_change_pred_minus_ctrl": 0.0}
+[23:12:20] characterising the residual
+[23:12:20] residual_rms: med=0.0767  IQR=[0.0635, 0.1081]
+[23:12:20] residual_fraction (RMS(R)/RMS(T)): med=0.437  IQR=[0.364, 0.614]  min=0.242 max=2.173
+[23:12:21] rho(residual_rms, total_rms) = 0.4211 [0.2385, 0.5821] perm p=0.0002
+[23:12:21] per (method, seed, perturbation) MSE
+[23:12:22] building LOO mean-residual corrected additive predictor
+[23:12:22] overall mean MSE:
+method
+additive_plus_loo_residual    0.00859
+additive_model                0.00920
+geneformer                    0.01407
+gears                         0.01808
+scbert                        0.02092
+uce                           0.02092
+scfoundation                  0.02368
+scgpt                         0.02445
+no_change                     0.03681
+cpa                           0.15352
+[23:12:22] primary correlation + partial on total magnitude
+[23:13:38] residual quintile stratification
+[23:13:39] total-magnitude matched strata
+[23:13:42] gene-level split at fixed within-perturbation |R| percentile p80
+[23:13:45] per-seed replication
+[23:13:45] done in 85.7s

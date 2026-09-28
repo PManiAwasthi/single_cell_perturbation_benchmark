@@ -3,7 +3,7 @@ import numpy as np, pandas as pd
 import matplotlib; matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
-O='PAPER1/outputs/'; F='PAPER1/figures/'
+O='results/metric_robustness/'; F='results/figures/'
 plt.rcParams.update({'figure.dpi':200,'font.size':7.5,'axes.grid':True,'grid.alpha':.22,
                      'axes.spines.top':False,'axes.spines.right':False,'legend.frameon':False})
 NAME={'additive_model':'Additive','no_change':'No-change','geneformer':'Geneformer','gears':'GEARS',

@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software or its derived results, please cite the article below."
-title: "An evaluation decomposition for deep single-cell perturbation-response models"
+title: "single_cell_perturbation_benchmark: information beyond single perturbations in deep combinatorial perturbation models"
 abstract: >-
   Analysis code for an evaluation study of deep single-cell perturbation-response models
   against an additive baseline on combinatorial (double) perturbations. Separates four
@@ -8,8 +8,8 @@ abstract: >-
   reduction, and residual-space shape agreement.
 type: software
 license: MIT
-version: 1.0.0
-date-released: "2026-09-06"
+version: 1.1.0
+date-released: "2026-09-27"
 repository-code: "https://github.com/PManiAwasthi/single_cell_perturbation_benchmark"
 authors:
   - family-names: Awasthi

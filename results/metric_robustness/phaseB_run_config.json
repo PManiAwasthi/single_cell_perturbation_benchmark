@@ -1,0 +1,27 @@
+{
+  "phase": "B - metric robustness",
+  "date": "2026-09-27 23:14:11",
+  "spec": "configs/phaseB_preregistration.md",
+  "source": "experiments/p3b/outputs/analysis_table.parquet",
+  "predictions_modified": false,
+  "new_models": 0,
+  "new_data": 0,
+  "thresholds_tuned": 0,
+  "metrics": [
+    "mse",
+    "mae",
+    "pearson_dctrl",
+    "r2_dctrl",
+    "pearson_dadd",
+    "r2_dadd"
+  ],
+  "statistical_unit": "perturbation",
+  "n_perturbations": 122,
+  "n_bootstrap": 2000,
+  "rng_seed": 20260906,
+  "identities_declared": [
+    "R2(dctrl) = 1 - MSE_model/MSE_no_change",
+    "R2(dadd)  = 1 - MSE_model/MSE_additive"
+  ],
+  "elapsed_s": 4.7
+}

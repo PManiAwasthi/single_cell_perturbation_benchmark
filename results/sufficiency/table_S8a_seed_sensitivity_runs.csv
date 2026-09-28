@@ -1,0 +1,21 @@
+seed,quantity,value
+0,C3 % residual variance,34.9481369681408
+0,unique scbert contribution (% residual variance),-0.8405086680423485
+0,unique geneformer contribution (% residual variance),-1.5764409616285384
+0,unique gears contribution (% residual variance),-0.5751285328467256
+1,C3 % residual variance,33.48210154709121
+1,unique scbert contribution (% residual variance),0.2401759295129185
+1,unique geneformer contribution (% residual variance),0.8673636371967569
+1,unique gears contribution (% residual variance),0.42887176451295606
+2,C3 % residual variance,34.52536188825515
+2,unique scbert contribution (% residual variance),0.011368445419117312
+2,unique geneformer contribution (% residual variance),0.6669430704459258
+2,unique gears contribution (% residual variance),1.2439621933998508
+3,C3 % residual variance,33.23523859072907
+3,unique scbert contribution (% residual variance),0.4995714845609202
+3,unique geneformer contribution (% residual variance),1.665020200341787
+3,unique gears contribution (% residual variance),0.7151813266692884
+4,C3 % residual variance,34.96979930700132
+4,unique scbert contribution (% residual variance),0.39353331325571317
+4,unique geneformer contribution (% residual variance),1.1616518659650734
+4,unique gears contribution (% residual variance),0.7673691642163826

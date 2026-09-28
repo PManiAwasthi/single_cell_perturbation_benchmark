@@ -4,8 +4,8 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
-O, F = 'PAPER1/outputs/', 'PAPER1/figures/'
-plt.rcParams.update({'figure.dpi': 200, 'font.size': 7.5, 'axes.grid': True, 'grid.alpha': .22,
+O, F = 'results/metric_robustness/', 'results/figures/'
+plt.rcParams.update({'figure.dpi': 200, 'savefig.dpi': 600, 'font.size': 7.5, 'axes.grid': True, 'grid.alpha': .22,
                      'axes.spines.top': False, 'axes.spines.right': False, 'legend.frameon': False})
 NAME = {'additive_model': 'Additive', 'no_change': 'No-change', 'geneformer': 'Geneformer',
         'gears': 'GEARS', 'scgpt': 'scGPT', 'scfoundation': 'scFoundation', 'scbert': 'scBERT',
@@ -70,6 +70,6 @@ ax.tick_params(axis='y', labelsize=6.5)
 ax.set_title('E4 against the meaningful null (0.3700)\n'
              'only scBERT/UCE clear it, by 0.04', fontsize=7.3, pad=6)
 
-fig.savefig(F + 'FigureS_metric_robustness.png', bbox_inches='tight')
+[fig.savefig(F + 'FigureS1_metric_robustness.' + e, bbox_inches='tight') for e in ('png', 'pdf')]
 plt.close(fig)
 print('supplementary metric figure written')

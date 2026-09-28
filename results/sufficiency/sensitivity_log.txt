@@ -1,0 +1,25 @@
+seed 1 done
+seed 2 done
+seed 3 done
+seed 4 done
+                                            quantity   mean    min    max   std  count
+                              C3 % residual variance 34.232 33.235 34.970 0.821      5
+     unique gears contribution (% residual variance)  0.516 -0.575  1.244 0.677      5
+unique geneformer contribution (% residual variance)  0.557 -1.576  1.665 1.250      5
+    unique scbert contribution (% residual variance)  0.061 -0.841  0.500 0.536      5
+                                    contrast  estimate  se_bootstrap  se_gene_jackknife    ratio     jk_lo     jk_hi  pct_resid_var    jk_hi_pct
+                  C3 advantage over additive  0.003214      0.000672           0.001622 2.414664  0.000034  0.006393      34.948137    69.523218
+    model-free null (global alpha) advantage  0.001919      0.000548           0.001479 2.698814 -0.000979  0.004818      20.873214    52.390290
+                  geneformer (raw) advantage -0.004871      0.001146           0.002513 2.191946 -0.009795  0.000054     -52.968626     0.586612
+                       gears (raw) advantage -0.008889      0.000923           0.001839 1.992534 -0.012492 -0.005285     -96.662724   -57.473302
+                      scbert (raw) advantage -0.011724      0.001221           0.002000 1.638040 -0.015644 -0.007804    -127.498232   -84.870470
+                       scgpt (raw) advantage -0.015256      0.001488           0.002401 1.614003 -0.019963 -0.010550    -165.909163  -114.726503
+                scfoundation (raw) advantage -0.014487      0.000850           0.001644 1.932774 -0.017709 -0.011266    -157.547638  -122.515298
+                         cpa (raw) advantage -0.144326      0.004505           0.010086 2.238722 -0.164094 -0.124557   -1569.519951 -1354.539254
+    unique scbert contribution (C3 minus C1) -0.000077      0.000147           0.000242 1.641784 -0.000551  0.000397      -0.840509     4.312729
+unique geneformer contribution (C3 minus C1) -0.000145      0.000164           0.000211 1.282817 -0.000558  0.000268      -1.576441     2.919576
+     unique gears contribution (C3 minus C1) -0.000053      0.000114           0.000189 1.651539 -0.000423  0.000317      -0.575129     3.445872
+
+real	6m43.772s
+user	0m0.000s
+sys	0m0.015s

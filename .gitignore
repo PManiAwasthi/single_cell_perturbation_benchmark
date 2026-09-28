@@ -3,9 +3,15 @@
 *.h5ad
 *.zip
 *.tar.gz
+data/*
+!data/README.md
 
 # Large regenerable intermediates
 *.parquet
+*.npz
+
+# Rendered figures are regenerated (vector PDFs are committed for convenience)
+results/figures/*.png
 
 # Python
 __pycache__/
@@ -13,6 +19,7 @@ __pycache__/
 .ipynb_checkpoints/
 .venv/
 env/
+.pytest_cache/
 
 # R
 .Rhistory
