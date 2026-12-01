@@ -1,8 +1,14 @@
-                                 quantity  estimate    ci_lo   ci_hi  pct_resid_var  p_perm
-   null_global_gd advantage over additive   0.00161  0.00072 0.00255       17.50821  0.0000
- null_adaptive_gd advantage over additive   0.00193  0.00075 0.00331       20.94976  0.0025
-  C3 minus null_global_gd (gene-disjoint)  -0.00008 -0.00092 0.00072       -0.87525  0.8680
-C3 minus null_adaptive_gd (gene-disjoint)  -0.00040 -0.00102 0.00016       -4.31680  0.2230
+                                              quantity  estimate    ci_lo   ci_hi  pct_resid_var  p_perm
+                null_global_gd advantage over additive   0.00161  0.00072 0.00255       17.50821  0.0000
+              null_adaptive_gd advantage over additive   0.00193  0.00075 0.00331       20.94976  0.0025
+               C3 minus null_global_gd (gene-disjoint)  -0.00008 -0.00092 0.00072       -0.87525  0.8680
+             C3 minus null_adaptive_gd (gene-disjoint)  -0.00040 -0.00102 0.00016       -4.31680  0.2230
+      C1_scbert minus null_adaptive_gd (gene-disjoint)  -0.00008 -0.00060 0.00043       -0.88758  0.7485
+       C1_scgpt minus null_adaptive_gd (gene-disjoint)  -0.00009 -0.00061 0.00041       -1.02202  0.7255
+       C1_gears minus null_adaptive_gd (gene-disjoint)  -0.00004 -0.00058 0.00047       -0.46419  0.8765
+  C1_geneformer minus null_adaptive_gd (gene-disjoint)   0.00009 -0.00033 0.00054        1.00770  0.6870
+C1_scfoundation minus null_adaptive_gd (gene-disjoint)   0.00005 -0.00033 0.00044        0.56929  0.7945
+         C1_cpa minus null_adaptive_gd (gene-disjoint)  -0.00042 -0.00092 0.00010       -4.54396  0.1330
                                                      contrast  estimate  pct_resid_var  se_gene_jackknife    jk_lo   jk_hi  jk_lo_pct  jk_hi_pct  p_perm  bh_q_nonCPA
                    C3 advantage over additive (gene-disjoint)   0.00153       16.63296            0.00130 -0.00102 0.00408  -11.06523   44.33114  0.0180          NaN
       unique scbert contribution, C3 minus C1 (gene-disjoint)   0.00032        3.42922            0.00025 -0.00018 0.00081   -1.92409    8.78252  0.1670      0.16700

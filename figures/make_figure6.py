@@ -26,7 +26,7 @@ def label(m):
     if m.startswith("Additive effect"):
         return "Model-free null, " + ("global α" if "global" in m else "adaptive α")
     if m.startswith("Singles-only"):
-        return "Singles-based corrector (C3)"
+        return "Residual corrector, no model (C3)"
     if m.startswith("LOO"):
         return "LOO per-gene mean (transductive)"
     if m.endswith("baseline"):
@@ -41,7 +41,7 @@ COL = {"baseline": "#4d4d4d", "deep model": "#c0392b", "calibrated model": "#298
        "model-free null": "#f39c12", "singles-only": "#1e8449", "transductive diagnostic": "#8e44ad"}
 LEG = {"baseline": "baseline", "deep model": "deep model, uncorrected",
        "calibrated model": "deep model + scale correction", "model-free null": "model-free null (no model)",
-       "singles-only": "singles-based corrector", "transductive diagnostic": "transductive diagnostic"}
+       "singles-only": "residual corrector, no model", "transductive diagnostic": "transductive diagnostic"}
 
 fig = plt.figure(figsize=(7.5, 6.4))
 gs = fig.add_gridspec(2, 2, height_ratios=[1, 1.15], wspace=1.05, hspace=.45)
@@ -73,16 +73,21 @@ yb = np.arange(len(order))[::-1]
 ax[1].errorbar(b.unique_model, yb, xerr=[b.unique_model - b.unique_model_lower_pct,
                                          b.unique_model_upper_pct - b.unique_model],
                fmt="o", color="#2c3e50", ms=3.5, lw=.9, capsize=1.8, label="primary (5 fold assignments)")
+t12 = pd.read_csv(RES + "table_S12_equal_information.csv").set_index("quantity")
+ei = [t12.loc[f"unique {m} contribution, C3 minus C1 (equal information)"] for m in order]
+ax[1].errorbar([e.pct_resid_var for e in ei], yb - .2,
+               xerr=[[e.pct_resid_var - e.pct_lo for e in ei], [e.pct_hi - e.pct_resid_var for e in ei]],
+               fmt="s", mfc="white", color="#b9770e", ms=3.0, lw=.7, capsize=1.5, label="equal information")
 gd = [t10.loc[f"unique {m} contribution, C3 minus C1 (gene-disjoint)"] for m in order]
-ax[1].errorbar([g.pct_resid_var for g in gd], yb - .28,
+ax[1].errorbar([g.pct_resid_var for g in gd], yb - .4,
                xerr=[[g.pct_resid_var - 100 * g.ci_lo / Vadd for g in gd], [100 * g.ci_hi / Vadd - g.pct_resid_var for g in gd]],
                fmt="o", mfc="white", color="#1e8449", ms=3.2, lw=.7, capsize=1.5, label="gene-disjoint training")
 ax[1].axvline(0, color="k", lw=.8)
-ax[1].set_yticks(yb - .14)
+ax[1].set_yticks(yb - .2)
 ax[1].set_yticklabels([NAME[m].replace("/UCE", "") for m in order], fontsize=6.3)
 ax[1].set_xlabel("unique deep-model contribution\n(% of residual variance, 95% CI)")
-ax[1].legend(fontsize=5.4, loc="upper center", bbox_to_anchor=(0.5, -0.3), ncol=2)
-ax[1].set_title("b  Matched C1 minus C3", fontsize=7.5, loc="left")
+ax[1].legend(fontsize=5.2, loc="upper center", bbox_to_anchor=(0.5, -0.3), ncol=3, handletextpad=.3, columnspacing=.8)
+ax[1].set_title("b  Matched C1 minus C3, three calibration regimes", fontsize=7.5, loc="left")
 
 # (c) robustness of C3 (fold assignment 0) plus exact gene-disjoint control ----------------------
 g0 = t10.loc["C3 advantage over additive (gene-disjoint)"]
@@ -98,7 +103,7 @@ ax[2].barh(yy, a.pct_resid_var, color=cols, height=.7)
 ax[2].errorbar(a.pct_resid_var, yy, xerr=[a.pct_resid_var - 100 * a.ci_lo / V, 100 * a.ci_hi / V - a.pct_resid_var],
                fmt="none", ecolor="k", lw=.7)
 ax[2].set_yticks(yy)
-ax[2].set_yticklabels([v.replace(" of calibration perturbations", " of calibration") for v in a.variant],
+ax[2].set_yticklabels([v.replace(" of calibration perturbations", " of calibration").replace("gene identity", "readout-gene index") for v in a.variant],
                       fontsize=6.2)
 ax[2].axvline(floor, color="#c0392b", ls="--", lw=1)
 ax[2].text(floor + .8, len(a) - .45, f"shuffled-target floor ({floor:.1f}%)", color="#c0392b", fontsize=5.6)

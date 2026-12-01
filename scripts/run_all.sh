@@ -17,6 +17,8 @@ python src/run_metric_robustness.py
 echo "== information sufficiency (Section 3.9) =="
 python analysis/sufficiency/matched.py
 python analysis/sufficiency/genecontrol.py
+python analysis/sufficiency/genecontrol_checks.py
+python analysis/sufficiency/equalinfo.py
 python analysis/sufficiency/consolidate.py
 python analysis/sufficiency/attacks.py
 python analysis/sufficiency/sensitivity.py

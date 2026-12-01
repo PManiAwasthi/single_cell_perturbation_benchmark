@@ -1,0 +1,30 @@
+ split  heldout_doubles  train_doubles  train_slots
+     1               62             60          126
+     2               62             60          130
+     3               62             60          124
+     4               62             60          128
+     5               62             60          130
+                                                         quantity  estimate   ci_lo  ci_hi  pct_resid_var   pct_lo  pct_hi  p_perm  jk_lo_pct  jk_hi_pct  bh_q_nonCPA
+                   C3 advantage over additive (equal information)    0.0018  0.0007 0.0032        19.6490   7.1472 34.7077  0.0015   -11.3852    50.6833          NaN
+          null_global advantage over additive (equal information)    0.0019  0.0009 0.0029        20.2200   9.4791 31.9456  0.0000   -10.7600    51.2000          NaN
+        null_adaptive advantage over additive (equal information)    0.0023  0.0011 0.0037        25.2843  12.2095 40.5770  0.0000    -8.1130    58.6817          NaN
+            C1_scbert advantage over additive (equal information)    0.0024  0.0013 0.0037        25.7533  14.0772 40.4314  0.0000    -4.6877    56.1942          NaN
+             C1_scgpt advantage over additive (equal information)    0.0020  0.0009 0.0034        22.1370  10.1052 36.9289  0.0000    -8.7873    53.0614          NaN
+             C1_gears advantage over additive (equal information)    0.0021  0.0011 0.0035        23.1585  11.5290 37.5257  0.0000    -6.5283    52.8454          NaN
+        C1_geneformer advantage over additive (equal information)    0.0025  0.0013 0.0038        26.6909  14.3899 41.2270  0.0000    -3.6248    57.0066          NaN
+      C1_scfoundation advantage over additive (equal information)    0.0022  0.0011 0.0035        23.7634  11.5362 38.2309  0.0000    -6.5923    54.1192          NaN
+               C1_cpa advantage over additive (equal information)    0.0020  0.0008 0.0033        21.2230   9.0114 35.6356  0.0000    -9.5421    51.9881          NaN
+                       C3 minus null_adaptive (equal information)   -0.0005 -0.0011 0.0000        -5.6353 -12.4932  0.1369  0.0940   -15.8644     4.5938          NaN
+                         C3 minus null_global (equal information)   -0.0001 -0.0008 0.0007        -0.5710  -8.4549  7.2552  0.8880   -14.2544    13.1124          NaN
+      unique scbert contribution, C3 minus C1 (equal information)    0.0006  0.0002 0.0009         6.1042   2.5652  9.9014  0.0000     0.3769    11.8315       0.0000
+       unique scgpt contribution, C3 minus C1 (equal information)    0.0002  0.0000 0.0005         2.4880   0.1673  5.1571  0.0435    -0.6762     5.6523       0.0435
+       unique gears contribution, C3 minus C1 (equal information)    0.0003  0.0000 0.0006         3.5095   0.3810  7.0238  0.0325    -2.1218     9.1408       0.0406
+  unique geneformer contribution, C3 minus C1 (equal information)    0.0006  0.0002 0.0011         7.0419   2.7083 11.8931  0.0025     0.7065    13.3773       0.0062
+unique scfoundation contribution, C3 minus C1 (equal information)    0.0004  0.0001 0.0007         4.1144   0.9291  7.6962  0.0185    -1.4717     9.7005       0.0308
+         unique cpa contribution, C3 minus C1 (equal information)    0.0001 -0.0002 0.0005         1.5740  -1.8492  5.3702  0.4155    -3.5987     6.7467          NaN
+                C1_scbert minus null_adaptive (equal information)    0.0000 -0.0005 0.0005         0.4689  -5.0258  5.4668  0.8695    -9.0849    10.0227          NaN
+                 C1_scgpt minus null_adaptive (equal information)   -0.0003 -0.0008 0.0002        -3.1473  -9.0937  2.0643  0.2795   -12.6151     6.3206          NaN
+                 C1_gears minus null_adaptive (equal information)   -0.0002 -0.0008 0.0003        -2.1258  -8.3626  3.3466  0.5140   -12.6440     8.3924          NaN
+            C1_geneformer minus null_adaptive (equal information)    0.0001 -0.0003 0.0006         1.4066  -3.6431  6.4828  0.5900    -7.5585    10.3716          NaN
+          C1_scfoundation minus null_adaptive (equal information)   -0.0001 -0.0008 0.0004        -1.5209  -8.5534  4.7187  0.6575   -12.4475     9.4057          NaN
+                   C1_cpa minus null_adaptive (equal information)   -0.0004 -0.0009 0.0001        -4.0613 -10.0389  1.4135  0.1910   -13.0851     4.9625          NaN

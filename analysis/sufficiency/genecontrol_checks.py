@@ -49,6 +49,11 @@ for k, v in null.items():
     a_, lo, hi = c.boot(v - GD.C3.values, pert)
     rows.append(dict(quantity=f"C3 minus {k} (gene-disjoint)", estimate=a_, ci_lo=lo, ci_hi=hi,
                      pct_resid_var=100 * a_ / V, p_perm=c.gperm(v - GD.C3.values, pert)))
+for m in NC + ["cpa"]:                                  # does the model-informed corrector beat model-free shrinkage?
+    v = null["null_adaptive_gd"] - GD[f"C1_{m}"].values
+    a_, lo, hi = c.boot(v, pert)
+    rows.append(dict(quantity=f"C1_{m} minus null_adaptive_gd (gene-disjoint)", estimate=a_, ci_lo=lo, ci_hi=hi,
+                     pct_resid_var=100 * a_ / V, p_perm=c.gperm(v, pert)))
 pd.DataFrame(rows).to_csv(c.OUT / "table_S10b_gene_disjoint_nulls.csv", index=False)
 
 # ---- S10c: jackknife + BH on gene-disjoint contrasts ------------------------------------------
