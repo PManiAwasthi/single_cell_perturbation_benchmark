@@ -95,7 +95,8 @@ attacks 3 min; sensitivity < 1 min.
 | Fig. 4 | `run_p4.py`; `make_paper_figures.py` | `residual_quintiles.csv`; `Figure4_*` |
 | Fig. 5 | p3b, p5, p3a, p3a_breadth; `make_paper_figures.py` | `experiments/{p3b,p5,p3a,p3a_breadth}/outputs/*`; `Figure5_*` |
 | Tables 5-6, S1, S2, S7, S8a-b | `analysis/sufficiency/matched.py` (five fold assignments, averaged) | `results/sufficiency/table_S1, S2, S7, S8a_seed_runs, S8b_seed_summary`, `matched_per_unit_mean.csv`, `matched_per_unit_by_seed.csv` |
-| Table 7 (equal-information row), Table S12 | `analysis/sufficiency/equalinfo.py` | `results/sufficiency/table_S12_equal_information.csv`, `equalinfo_*.csv` |
+| Table S13 | `analysis/sufficiency/scale_restricted.py` | `results/sufficiency/table_S13_scale_restricted.csv` |
+| Table 7 (split-matched row), Table S12 | `analysis/sufficiency/equalinfo.py` | `results/sufficiency/table_S12_equal_information.csv`, `equalinfo_*.csv` |
 | Table 7 (gene-disjoint row), Table S10 | `analysis/sufficiency/genecontrol.py` | `results/sufficiency/table_S10_gene_disjoint.csv`, `gene_disjoint_*.csv` |
 | Tables S3, S4, S6 | `analysis/sufficiency/consolidate.py` | `results/sufficiency/table_S3, S4, S6` |
 | Table 7, Table S5 | `analysis/sufficiency/attacks.py` (fold assignment 0) | `results/sufficiency/table_S5_robustness.csv` |
@@ -129,7 +130,7 @@ reference classifier only. CPU only. See `SYSTEM.md`.
 * The ten-group leave-perturbed-gene-out control was removed: it held a double out with the genes of
   one group only, so training doubles could still share the partner gene. It is replaced by an exact
   gene-disjoint control (`genecontrol.py`, Table S10).
-* Equal-information control (`equalinfo.py`, Table S12): C3 and C1 fitted, per split, only on the doubles that
+* Split-matched control (`equalinfo.py`, Table S12; matched scale correction in `scale_restricted.py`, Table S13): C3 and C1 fitted, per split, only on the doubles that
   split's models could train on; model-free nulls and C1-versus-shrinkage contrasts under the same scheme
   (`genecontrol_checks.py` adds the same contrasts for the gene-disjoint control).
 * Figure 5 uses tie-broken interaction metrics and states the synergy prevalence; Figure 6 shows the

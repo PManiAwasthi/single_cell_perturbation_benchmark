@@ -1,0 +1,27 @@
+       regime                                                       quantity  estimate  pct_resid_var   pct_lo  pct_hi  p_perm  bh_q_nonCPA
+split-matched      model-free null + adaptive alpha, advantage over additive    0.0023        25.2843  12.2095 40.5770  0.0000          NaN
+split-matched               scbert + adaptive alpha, advantage over additive    0.0025        27.2194  15.0274 42.2031  0.0000          NaN
+split-matched                scgpt + adaptive alpha, advantage over additive    0.0022        23.9492  13.1124 36.9145  0.0000          NaN
+split-matched                gears + adaptive alpha, advantage over additive    0.0018        19.7812  10.7554 30.3447  0.0000          NaN
+split-matched           geneformer + adaptive alpha, advantage over additive    0.0018        19.3707   8.3837 32.6326  0.0000          NaN
+split-matched         scfoundation + adaptive alpha, advantage over additive    0.0018        19.0845  11.0377 29.3932  0.0000          NaN
+split-matched                  cpa + adaptive alpha, advantage over additive    0.0016        17.7426   9.1810 28.0739  0.0000          NaN
+split-matched       scbert + adaptive alpha minus model-free null (adaptive)    0.0002         1.9351  -1.3627  5.3342  0.2750       0.3438
+split-matched        scgpt + adaptive alpha minus model-free null (adaptive)   -0.0001        -1.3351  -4.8645  2.0981  0.4825       0.4825
+split-matched        gears + adaptive alpha minus model-free null (adaptive)   -0.0005        -5.5032 -12.1325  0.7779  0.0915       0.1942
+split-matched   geneformer + adaptive alpha minus model-free null (adaptive)   -0.0005        -5.9136 -13.1108  1.2858  0.1165       0.1942
+split-matched scfoundation + adaptive alpha minus model-free null (adaptive)   -0.0006        -6.1998 -13.6364  0.3878  0.0905       0.1942
+split-matched          cpa + adaptive alpha minus model-free null (adaptive)   -0.0007        -7.5418 -13.6047 -1.8413  0.0130          NaN
+gene-disjoint      model-free null + adaptive alpha, advantage over additive    0.0019        20.9498   8.1742 36.0105  0.0025          NaN
+gene-disjoint               scbert + adaptive alpha, advantage over additive    0.0021        22.3554  11.3385 35.5432  0.0000          NaN
+gene-disjoint                scgpt + adaptive alpha, advantage over additive    0.0021        22.8937  11.6997 36.3180  0.0000          NaN
+gene-disjoint                gears + adaptive alpha, advantage over additive    0.0019        20.2983  12.3095 29.6400  0.0000          NaN
+gene-disjoint           geneformer + adaptive alpha, advantage over additive    0.0018        19.1216  10.2528 30.0065  0.0000          NaN
+gene-disjoint         scfoundation + adaptive alpha, advantage over additive    0.0016        17.2127   9.5521 27.1316  0.0000          NaN
+gene-disjoint                  cpa + adaptive alpha, advantage over additive    0.0013        14.4411   7.1287 23.0437  0.0000          NaN
+gene-disjoint       scbert + adaptive alpha minus model-free null (adaptive)    0.0001         1.4056  -2.3337  5.2601  0.4525       0.7400
+gene-disjoint        scgpt + adaptive alpha minus model-free null (adaptive)    0.0002         1.9440  -1.1235  5.4152  0.2255       0.7400
+gene-disjoint        gears + adaptive alpha minus model-free null (adaptive)   -0.0001        -0.6515  -7.4100  5.8487  0.8390       0.8390
+gene-disjoint   geneformer + adaptive alpha minus model-free null (adaptive)   -0.0002        -1.8281  -8.5936  5.1442  0.5920       0.7400
+gene-disjoint scfoundation + adaptive alpha minus model-free null (adaptive)   -0.0003        -3.7371 -11.0633  3.4721  0.2975       0.7400
+gene-disjoint          cpa + adaptive alpha minus model-free null (adaptive)   -0.0006        -6.5087 -13.7440  0.0218  0.0735          NaN

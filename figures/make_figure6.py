@@ -77,7 +77,7 @@ t12 = pd.read_csv(RES + "table_S12_equal_information.csv").set_index("quantity")
 ei = [t12.loc[f"unique {m} contribution, C3 minus C1 (equal information)"] for m in order]
 ax[1].errorbar([e.pct_resid_var for e in ei], yb - .2,
                xerr=[[e.pct_resid_var - e.pct_lo for e in ei], [e.pct_hi - e.pct_resid_var for e in ei]],
-               fmt="s", mfc="white", color="#b9770e", ms=3.0, lw=.7, capsize=1.5, label="equal information")
+               fmt="s", mfc="white", color="#b9770e", ms=3.0, lw=.7, capsize=1.5, label="split-matched")
 gd = [t10.loc[f"unique {m} contribution, C3 minus C1 (gene-disjoint)"] for m in order]
 ax[1].errorbar([g.pct_resid_var for g in gd], yb - .4,
                xerr=[[g.pct_resid_var - 100 * g.ci_lo / Vadd for g in gd], [100 * g.ci_hi / Vadd - g.pct_resid_var for g in gd]],

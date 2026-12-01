@@ -19,6 +19,12 @@ Decision rule (fixed before running):
     headline reports that the models add that amount.
 The result is reported whichever way it falls.
 
+Outcome (recorded 2026-12-01, after running): the second branch occurred - all five non-CPA unique
+contributions were positive with BH q < 0.05. Because C3 itself was then no better than model-free
+shrinkage, comparisons of C1 with shrinkage were added AFTER seeing this result, and a matched
+scale-correction comparison was run separately (scale_restricted.py, fixed reading rule). The manuscript
+reports the pre-stated branch and labels the later comparisons as added afterwards.
+
 Also: model-free nulls (global and adaptive alpha) under the same scheme, gene jackknife and BH.
 Outputs: table_S12_equal_information.csv, equalinfo_per_unit.csv, equalinfo_training_sizes.csv.
 Run from the repository root.
