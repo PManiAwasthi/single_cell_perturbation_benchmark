@@ -95,6 +95,7 @@ attacks 3 min; sensitivity < 1 min.
 | Fig. 4 | `run_p4.py`; `make_paper_figures.py` | `residual_quintiles.csv`; `Figure4_*` |
 | Fig. 5 | p3b, p5, p3a, p3a_breadth; `make_paper_figures.py` | `experiments/{p3b,p5,p3a,p3a_breadth}/outputs/*`; `Figure5_*` |
 | Tables 5-6, S1, S2, S7, S8a-b | `analysis/sufficiency/matched.py` (five fold assignments, averaged) | `results/sufficiency/table_S1, S2, S7, S8a_seed_runs, S8b_seed_summary`, `matched_per_unit_mean.csv`, `matched_per_unit_by_seed.csv` |
+| Table S14 | `analysis/sufficiency/c1_modelonly.py` | `results/sufficiency/table_S14_c1_model_only.csv` |
 | Table S13 | `analysis/sufficiency/scale_restricted.py` | `results/sufficiency/table_S13_scale_restricted.csv` |
 | Table 7 (split-matched row), Table S12 | `analysis/sufficiency/equalinfo.py` | `results/sufficiency/table_S12_equal_information.csv`, `equalinfo_*.csv` |
 | Table 7 (gene-disjoint row), Table S10 | `analysis/sufficiency/genecontrol.py` | `results/sufficiency/table_S10_gene_disjoint.csv`, `gene_disjoint_*.csv` |

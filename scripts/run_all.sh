@@ -20,6 +20,7 @@ python analysis/sufficiency/genecontrol.py
 python analysis/sufficiency/genecontrol_checks.py
 python analysis/sufficiency/equalinfo.py
 python analysis/sufficiency/scale_restricted.py
+python analysis/sufficiency/c1_modelonly.py
 python analysis/sufficiency/consolidate.py
 python analysis/sufficiency/attacks.py
 python analysis/sufficiency/sensitivity.py

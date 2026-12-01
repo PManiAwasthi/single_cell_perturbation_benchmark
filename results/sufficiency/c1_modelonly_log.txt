@@ -1,0 +1,22 @@
+fold seed 0 done
+fold seed 1 done
+fold seed 2 done
+fold seed 3 done
+fold seed 4 done
+       regime        model  unique_pct  pct_lo  pct_hi  p_perm  bh_q_nonCPA
+      primary       scbert      0.1098 -2.9389  3.2961  0.9495       0.9495
+      primary        scgpt      0.8378 -0.6220  2.4153  0.2915       0.4858
+      primary        gears      1.1695 -0.8147  3.3851  0.2810       0.4858
+      primary   geneformer      1.0385 -1.3073  3.5366  0.4130       0.5162
+      primary scfoundation      1.4503 -0.3942  3.5493  0.1695       0.4858
+      primary          cpa     -3.8850 -6.6522 -1.1679  0.0045          NaN
+split-matched       scbert      5.8377  2.2569  9.7147  0.0005       0.0025
+split-matched        scgpt      2.1275  0.3710  3.9975  0.0190       0.0317
+split-matched        gears      2.9000 -0.1306  6.3256  0.0615       0.0769
+split-matched   geneformer      5.8225  1.8773 10.0932  0.0035       0.0088
+split-matched scfoundation      2.5822 -0.4468  5.8336  0.1145       0.1145
+split-matched          cpa      1.4053 -1.9623  5.2738  0.4640          NaN
+
+real	8m8.767s
+user	0m0.015s
+sys	0m0.000s
