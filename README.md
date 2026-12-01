@@ -9,7 +9,7 @@ All analyses operate on **publicly deposited, archived prediction artifacts** (A
 Nature Methods 2025; Zenodo record 16092690). No model is trained or retrained and no new experimental
 data are generated.
 
-**Archived release:** v1.1.0 — Zenodo DOI: `[TO BE INSERTED AFTER THE ZENODO RELEASE]`
+**Archived release:** v1.2.0 — Zenodo DOI: `[TO BE INSERTED AFTER THE ZENODO RELEASE]`
 
 ---
 
@@ -79,9 +79,10 @@ bash scripts/run_all.sh
 ```
 
 `scripts/run_all.sh` runs, in order: archive-dependent experiments (p3b, p5, p3a, p3a_breadth, p4),
-metric robustness, the Section 3.9 analyses (`consolidate.py` -> `attacks.py` -> `sensitivity.py`) and
-all figure scripts. Approximate CPU runtimes on one workstation: p4 1.5 min; metric robustness < 1 min;
-consolidate 15-20 min; attacks 2 min; sensitivity 7 min.
+metric robustness, the Section 3.9 analyses (`matched.py` -> `genecontrol.py` -> `consolidate.py` ->
+`attacks.py` -> `sensitivity.py`) and all figure scripts. Approximate CPU runtimes on one workstation:
+p4 1.5 min; metric robustness < 1 min; matched 9 min; genecontrol 25-30 min; consolidate 2 min;
+attacks 3 min; sensitivity < 1 min.
 
 ## Script -> output -> manuscript map
 
@@ -93,17 +94,20 @@ consolidate 15-20 min; attacks 2 min; sensitivity 7 min.
 | Table 4, Fig. 3, Table S9 | `run_p4.py` (section 6) | `residual_gene_analysis.csv` (per-split, primary), `residual_gene_analysis_ensemble.csv` (secondary), `residual_gene_analysis_by_split.csv`, `residual_matched_total.csv`; `Figure3_*` |
 | Fig. 4 | `run_p4.py`; `make_paper_figures.py` | `residual_quintiles.csv`; `Figure4_*` |
 | Fig. 5 | p3b, p5, p3a, p3a_breadth; `make_paper_figures.py` | `experiments/{p3b,p5,p3a,p3a_breadth}/outputs/*`; `Figure5_*` |
-| Tables 5-6, S1-S4, S6-S7 | `analysis/sufficiency/consolidate.py` | `results/sufficiency/table_S1..S4, S6, S7`, `per_unit_mse.csv` |
-| Table 7, Table S5 | `analysis/sufficiency/attacks.py` | `results/sufficiency/table_S5_robustness.csv` |
-| Table S8 | `analysis/sufficiency/sensitivity.py` | `results/sufficiency/table_S8a..c` |
+| Tables 5-6, S1, S2, S7, S8a-b | `analysis/sufficiency/matched.py` (five fold assignments, averaged) | `results/sufficiency/table_S1, S2, S7, S8a_seed_runs, S8b_seed_summary`, `matched_per_unit_mean.csv`, `matched_per_unit_by_seed.csv` |
+| Table 7 (gene-disjoint row), Table S10 | `analysis/sufficiency/genecontrol.py` | `results/sufficiency/table_S10_gene_disjoint.csv`, `gene_disjoint_*.csv` |
+| Tables S3, S4, S6 | `analysis/sufficiency/consolidate.py` | `results/sufficiency/table_S3, S4, S6` |
+| Table 7, Table S5 | `analysis/sufficiency/attacks.py` (fold assignment 0) | `results/sufficiency/table_S5_robustness.csv` |
+| Table S8c | `analysis/sufficiency/sensitivity.py` | `results/sufficiency/table_S8c_gene_jackknife.csv` |
 | Fig. 6 | `figures/make_figure6.py` | `results/figures/Figure6_*` |
 
 ## Seeds and settings
 
-Fold assignment, gradient boosting and subsampling: seed 0 (sensitivity seeds 1-4). Bootstrap: seed 0,
-2000 resamples over the 122 perturbations. Grouped sign-flip permutations: 2000 (Section 3.9);
+Fold assignments and subsampling: seeds 0-4, errors averaged over the five fits per split-perturbation
+slot (primary); robustness variants use fold assignment 0. Gradient boosting: seed 0. Bootstrap: seed 0,
+2000 resamples over the 122 perturbations. Grouped sign-flip permutations: 2000, seed 0 (Section 3.9);
 5000 for the residual-total correlation (p4, RNG seed 20260906). Gene split for the shuffled-target
-control: seed 1. Leave-perturbed-gene-out control: gene-group seed 0, subsampling seed 1.
+control: seed 1. Gene-disjoint control: subsampling seed 0.
 Corrector: `HistGradientBoostingRegressor(max_depth=6, max_iter=300, learning_rate=0.06,
 min_samples_leaf=50, l2_regularization=1.0)`, <= 250 000 gene-level rows per fold, 10 folds grouped by
 perturbation identity.
@@ -113,6 +117,19 @@ perturbation identity.
 Python 3.13.9, numpy 2.4.2, pandas 3.0.0, scipy 1.17.0, scikit-learn 1.8.0, matplotlib 3.10.8,
 pyarrow 21.0.0, openpyxl 3.1.5 (exact pins in `requirements.txt`); R 4.4.3 with locfdr 1.1.8 for the
 reference classifier only. CPU only. See `SYSTEM.md`.
+
+## Changes in v1.2.0 (2026-12-01)
+
+* C1 versus C3 is now an exactly matched comparison: same folds, target, unit order and subsampled
+  training rows; C1's design matrix is C3's plus the model's columns (asserted in `matched.py`). C1 is
+  fitted for six distinct models (UCE omitted as a near-duplicate of scBERT).
+* All fold-dependent diagnostics are averaged over five fold assignments; seed 0 alone was the most
+  favourable seed for the paper's claim. Per-seed results are in Table S8a/b.
+* The ten-group leave-perturbed-gene-out control was removed: it held a double out with the genes of
+  one group only, so training doubles could still share the partner gene. It is replaced by an exact
+  gene-disjoint control (`genecontrol.py`, Table S10).
+* Figure 5 uses tie-broken interaction metrics and states the synergy prevalence; Figure 6 shows the
+  unique contribution of six models with gene-disjoint estimates.
 
 ## Changes in v1.1.0 (2026-09-27)
 

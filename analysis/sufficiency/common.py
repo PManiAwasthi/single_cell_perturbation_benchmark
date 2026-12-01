@@ -157,15 +157,25 @@ def gb_alpha(X, y, w, fold):
     return np.clip(out, 0, 1)
 
 
-def corrector(X, R, fold, rng, est=None):
-    """Gene-level corrector: fit R on calibration folds, predict held-out fold. Returns (U, G)."""
+def subsample_rows(fold, G, rng):
+    """Per-fold training-row subsample (gene-level rows), drawn once so that C3 and every C1 can be
+    fitted on IDENTICAL rows. Draw order matches corrector(), so C3 results are unchanged."""
+    fg = np.repeat(fold, G)
+    return {f: rng.choice(np.where(fg != f)[0], min(SUB, int((fg != f).sum())), replace=False)
+            for f in np.unique(fg)}
+
+
+def corrector(X, R, fold, rng=None, est=None, rows=None):
+    """Gene-level corrector: fit R on calibration folds, predict held-out fold. Returns (U, G).
+    rows: optional {fold: row indices} from subsample_rows() to share training rows across fits."""
     n, G = R.shape
     y, fg = R.ravel(), np.repeat(fold, G)
     p = np.empty(len(y))
     for f in np.unique(fg):
         tr = np.where(fg != f)[0]
         te = fg == f
-        s = rng.choice(tr, min(SUB, len(tr)), replace=False)
+        s = rows[f] if rows is not None else rng.choice(tr, min(SUB, len(tr)), replace=False)
+        assert not np.isin(s, np.where(te)[0]).any()     # no held-out row is ever used for fitting
         mdl = est() if est else HistGradientBoostingRegressor(
             max_depth=6, max_iter=300, learning_rate=0.06, min_samples_leaf=50,
             l2_regularization=1.0, random_state=SEED)

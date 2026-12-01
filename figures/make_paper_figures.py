@@ -219,11 +219,12 @@ plt.close(fig)
 # FIGURE 5 - candidate explanations for apparent model advantage
 # =========================================================================
 fig = plt.figure(figsize=(7.2, 4.8))
-gs = fig.add_gridspec(2, 3, hspace=.62, wspace=.42)
+gs = fig.add_gridspec(2, 3, hspace=.62, wspace=.62)
 
 # A: synergy ROC vs model-free controls
 ax = fig.add_subplot(gs[0, 0]); panel(ax, 'a')
-syn = pd.read_csv(P3B + 'per_model_metrics_synergy.csv').set_index('method')
+tb = pd.read_csv(P3B + 'per_model_metrics_tiebroken.csv')
+syn = tb[tb.target == 'is_synergy'].set_index('method')      # random tie-breaking (additive score is constant)
 mf = pd.read_csv(P3B + 'controls_model_free.csv')
 es = mf[(mf.control == 'effect_size_only') & (mf.target == 'is_synergy')].roc_auc.iloc[0]
 rc = mf[(mf.control == 'random') & (mf.target == 'is_synergy')].roc_auc.iloc[0]
@@ -233,10 +234,10 @@ ax.barh(range(len(ms3)), v, .62, color=[STY[m][2] for m in ms3], ec='k', lw=.4)
 ax.axvline(es, color='#c0504d', lw=1.5)
 ax.axvline(0.5, color='k', ls='--', lw=.8)
 ax.text(es - .01, len(ms3) - 1.2, 'effect size only\n(no model) %.3f' % es, fontsize=5.6,
-        color='#c0504d', ha='right', va='center')
+        color='#c0504d', ha='right', va='center', bbox=dict(fc='white', ec='none', pad=0.6))
 ax.set(yticks=range(len(ms3)), yticklabels=[NAME[m] for m in ms3], xlim=(0.2, 0.82),
        xlabel='Synergy ROC-AUC')
-ax.set_title('No model beats a model-free\neffect-size score', fontsize=7.5)
+ax.set_title('No model beats a model-free effect-size\nscore on ROC-AUC (prevalence %.3f%%)' % (100 * syn.prevalence.iloc[0]), fontsize=7.0)
 
 # B: permutation control
 ax = fig.add_subplot(gs[0, 1]); panel(ax, 'b')
@@ -254,10 +255,13 @@ ax.set_title('Only Geneformer retains\nperturbation-specific signal', fontsize=7
 ax = fig.add_subplot(gs[0, 2]); panel(ax, 'c')
 bc = pd.read_csv(P3B + 'bootstrap_ci_synergy.csv').set_index('method')
 ms5 = ['geneformer', 'scfoundation', 'gears', 'additive_model', 'uce', 'cpa', 'scgpt', 'no_change']
-e = bc.loc[ms5, 'enrichment_at_N']
+e = syn.loc[ms5, 'enrichment_at_N']                     # tie-broken point estimates
+isadd = np.array(ms5) == 'additive_model'               # constant score: no meaningful bootstrap CI
+lo_ = np.where(isadd, e.values, bc.loc[ms5, 'enr_ci_low'].values)   # bootstrap of the untie-broken ranking
+hi_ = np.where(isadd, e.values, bc.loc[ms5, 'enr_ci_high'].values)
+assert ((e.values >= lo_) & (e.values <= hi_)).all()    # tie-broken estimate lies inside every interval
 ax.barh(range(len(ms5)), e.values, .62, color=[STY[m][2] for m in ms5], ec='k', lw=.4,
-        xerr=[e.values - bc.loc[ms5, 'enr_ci_low'].values,
-              bc.loc[ms5, 'enr_ci_high'].values - e.values],
+        xerr=[e.values - lo_, hi_ - e.values],
         error_kw=dict(lw=.7, capsize=1.6))
 es_enr = mf[(mf.control == 'effect_size_only') & (mf.target == 'is_synergy')].enrichment_at_N.iloc[0] \
     if 'enrichment_at_N' in mf.columns else 6.59
@@ -266,7 +270,7 @@ ax.axvline(1, color='k', ls='--', lw=.8)
 ax.text(es_enr + .6, len(ms5) - 1.3, 'effect size only %.2f' % es_enr, fontsize=5.6, color='#c0504d',
         va='center')
 ax.set(yticks=range(len(ms5)), yticklabels=[NAME[m] for m in ms5], xlabel='Synergy enrichment@N')
-ax.set_title('The one model-specific positive\n(bootstrap over perturbations)', fontsize=7.5)
+ax.set_title('The one model-specific positive\n(bootstrap over split-perturbation slots)', fontsize=7.0)
 
 # D: reliability - accuracy improves, interaction detection degrades
 ax = fig.add_subplot(gs[1, 0]); panel(ax, 'd')
@@ -279,7 +283,7 @@ for m in ['geneformer', 'gears', 'scfoundation', 'scgpt']:
 ax.set(xticks=range(5), xticklabels=['100%', '50%', '30%', '20%', '10%'],
        xlabel='most-reliable predictions retained', ylabel='MSE', yscale='log')
 ax.set_title('Reliability filtering improves\naccuracy (Geneformer 2.8$\\times$)', fontsize=7.5)
-ax.legend(fontsize=5.6)
+ax.legend(fontsize=5.2, loc='upper left', bbox_to_anchor=(0.0, -0.28), ncol=2)
 
 ax = fig.add_subplot(gs[1, 1]); panel(ax, 'e')
 for m in ['geneformer', 'gears', 'scfoundation', 'scgpt']:

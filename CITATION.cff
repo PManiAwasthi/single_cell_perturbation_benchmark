@@ -8,8 +8,8 @@ abstract: >-
   reduction, and residual-space shape agreement.
 type: software
 license: MIT
-version: 1.1.0
-date-released: "2026-09-27"
+version: 1.2.0
+date-released: "2026-12-01"
 repository-code: "https://github.com/PManiAwasthi/single_cell_perturbation_benchmark"
 authors:
   - family-names: Awasthi

@@ -6,16 +6,11 @@
                           marginal residual distribution, so it defines a FLOOR, not zero
   25% / 50% calibration   sensitivity to the number of calibration perturbations
   small model / ridge     sensitivity to model capacity
-  leave-perturbed-gene-out (revision 2026-09-27)
-                          stricter dependence control: the 68 perturbed genes are split into 10
-                          groups; for each group, every double containing ANY gene of the group is
-                          held out together and C3 is fitted only on doubles containing neither
-                          gene. Each double is predicted by every fold that holds it out (1 or 2);
-                          predictions are averaged. Training still sees the singles and controls
-                          of every perturbation (they are inputs, not targets).
+  (the earlier gene-group 'leave-perturbed-gene-out' variant was removed on 2026-11-30: it did not
+   withhold doubles containing the partner gene; see genecontrol.py for the exact control)
 
-The random stream of the original variants is unchanged, so their rows reproduce exactly; the
-leave-gene-out variant uses its own seeded streams. Run from the repository root.
+All variants use fold assignment 0 (as in the original analysis), so their rows reproduce exactly.
+Run from the repository root.
 """
 import numpy as np, pandas as pd
 from sklearn.ensemble import HistGradientBoostingRegressor
@@ -78,24 +73,6 @@ for fr in [0.25, 0.5]:
     rec(f"C3 with {int(fr * 100)}% of calibration perturbations", fit(X_full, frac=fr))
 rec("C3, small model (depth 3, 100 trees)", fit(X_full, est="gb_small"))
 rec("C3, ridge regression (linear)", fit(X_full, est="ridge"))
-
-# ---- leave-perturbed-gene-out (stricter dependence control) ---------------------------------
-genes = [set(p.replace("_", "+").split("+")) - {"ctrl"} for p in pert]
-allg = sorted(set().union(*genes))
-grp_rng, sub_rng = np.random.default_rng(0), np.random.default_rng(1)
-grp = {g: i % c.K for i, g in enumerate(grp_rng.permutation(allg))}
-S, C = np.zeros((n, G)), np.zeros(n)
-yR = R.ravel()
-for f in range(c.K):
-    te_u = np.array([any(grp[g] == f for g in gs) for gs in genes])
-    idx = np.where(np.repeat(~te_u, G))[0]
-    s = sub_rng.choice(idx, min(c.SUB, len(idx)), replace=False)
-    mdl = EST["gb"]().fit(X_full[s], yR[s])
-    S[te_u] += mdl.predict(X_full[np.repeat(te_u, G)]).reshape(-1, G)
-    C[te_u] += 1
-assert (C > 0).all()
-rec("C3, leave-perturbed-gene-out folds", c.unit_mse(Yadd + S / C[:, None], Y),
-    f"{len(allg)} perturbed genes in {c.K} groups; a double is held out with every gene it contains")
 
 df = pd.DataFrame(rows)
 df.to_csv(c.OUT / "table_S5_robustness.csv", index=False)

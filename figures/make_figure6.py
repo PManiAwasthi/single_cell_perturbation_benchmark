@@ -1,6 +1,7 @@
 """Figure 6 - information sufficiency of single-perturbation-derived features.
 
-Reads results/sufficiency/table_S1_sufficiency.csv, table_S2_commonality.csv, table_S5_robustness.csv.
+Reads results/sufficiency/table_S1_sufficiency.csv, table_S2_commonality.csv, table_S5_robustness.csv,
+table_S10_gene_disjoint.csv.
 scBERT and UCE are near-duplicate prediction streams and are shown as one method (scBERT/UCE).
 Laid out for full-page print width (190 mm). Run from the repository root.
 """
@@ -62,29 +63,36 @@ ax[0].set_title("a  Advantage over the additive baseline\n(n = 122; uncorrected 
 h = [plt.Rectangle((0, 0), 1, 1, color=COL[k]) for k in LEG]
 ax[0].legend(h, LEG.values(), fontsize=5.6, loc="upper left")
 
-# (b) commonality decomposition --------------------------------------------------------------
-comp = [("unique_singles", "unique:\nsingles"), ("redundant", "shared"),
-        ("unique_model", "unique:\ndeep model"), ("unexplained", "unex-\nplained")]
-MC = {"scbert": "#1f77b4", "geneformer": "#9467bd", "gears": "#d62728"}
-MN = {"scbert": "scBERT", "geneformer": "Geneformer", "gears": "GEARS"}
-w = .26
-for i, r in t2.reset_index(drop=True).iterrows():
-    xs = np.arange(len(comp)) + (i - 1) * w
-    ax[1].bar(xs, [r[c] for c, _ in comp], w, color=MC[r.model], edgecolor="k", lw=.4, label=MN[r.model])
-    ax[1].text(xs[2], r.unique_model - 2.6, f"{r.unique_model:.1f}", ha="center", fontsize=5.5)
-ax[1].axhline(0, color="k", lw=.8)
-ax[1].set_xticks(np.arange(len(comp)))
-ax[1].set_xticklabels([l for _, l in comp], fontsize=6.3)
-ax[1].set_ylabel("% of residual variance")
-ax[1].legend(fontsize=6, loc="upper left")
-ax[1].set_title("b  Commonality: C3 vs matched C1", fontsize=7.5, loc="left")
+# (b) unique deep-model contribution, matched C1 minus C3 ---------------------------------------
+t10 = pd.read_csv(RES + "table_S10_gene_disjoint.csv").set_index("quantity")
+Vr = t1.set_index("method").loc["Singles-only corrector (C3)"]
+Vadd = Vr.adv / Vr.pct_resid_var * 100                      # additive MSE = mean squared residual
+order = ["scbert", "scgpt", "gears", "geneformer", "scfoundation", "cpa"]
+b = t2.set_index("model").loc[order]
+yb = np.arange(len(order))[::-1]
+ax[1].errorbar(b.unique_model, yb, xerr=[b.unique_model - b.unique_model_lower_pct,
+                                         b.unique_model_upper_pct - b.unique_model],
+               fmt="o", color="#2c3e50", ms=3.5, lw=.9, capsize=1.8, label="primary (5 fold assignments)")
+gd = [t10.loc[f"unique {m} contribution, C3 minus C1 (gene-disjoint)"] for m in order]
+ax[1].errorbar([g.pct_resid_var for g in gd], yb - .28,
+               xerr=[[g.pct_resid_var - 100 * g.ci_lo / Vadd for g in gd], [100 * g.ci_hi / Vadd - g.pct_resid_var for g in gd]],
+               fmt="o", mfc="white", color="#1e8449", ms=3.2, lw=.7, capsize=1.5, label="gene-disjoint training")
+ax[1].axvline(0, color="k", lw=.8)
+ax[1].set_yticks(yb - .14)
+ax[1].set_yticklabels([NAME[m].replace("/UCE", "") for m in order], fontsize=6.3)
+ax[1].set_xlabel("unique deep-model contribution\n(% of residual variance, 95% CI)")
+ax[1].legend(fontsize=5.4, loc="upper center", bbox_to_anchor=(0.5, -0.3), ncol=2)
+ax[1].set_title("b  Matched C1 minus C3", fontsize=7.5, loc="left")
 
-# (c) robustness of C3 --------------------------------------------------------------------
-a = t5.iloc[::-1].reset_index(drop=True)
+# (c) robustness of C3 (fold assignment 0) plus exact gene-disjoint control ----------------------
+g0 = t10.loc["C3 advantage over additive (gene-disjoint)"]
+t5x = pd.concat([t5, pd.DataFrame([dict(variant="C3, gene-disjoint training", adv=g0.estimate, ci_lo=g0.ci_lo,
+                                        ci_hi=g0.ci_hi, pct_resid_var=g0.pct_resid_var)])], ignore_index=True)
+a = t5x.iloc[::-1].reset_index(drop=True)
 yy = np.arange(len(a))
 floor = t5.loc[t5.variant.str.startswith("Shuffled"), "pct_resid_var"].iloc[0]
-V = t5.adv.iloc[0] / t5.pct_resid_var.iloc[0] * 100        # additive MSE (mean squared residual)
-cols = ["#1e8449" if "gene-out" in v else ("#7f8c8d" if v.startswith(("Shuffled", "LOO")) else "#34495e")
+V = Vadd
+cols = ["#1e8449" if "gene-disjoint" in v else ("#7f8c8d" if v.startswith(("Shuffled", "LOO")) else "#34495e")
         for v in a.variant]
 ax[2].barh(yy, a.pct_resid_var, color=cols, height=.7)
 ax[2].errorbar(a.pct_resid_var, yy, xerr=[a.pct_resid_var - 100 * a.ci_lo / V, 100 * a.ci_hi / V - a.pct_resid_var],

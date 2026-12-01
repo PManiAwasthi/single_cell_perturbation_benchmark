@@ -1,0 +1,26 @@
+fold seed 0: C3 34.95%  unique scbert -0.56%  scgpt -0.28%  gears +0.53%  geneformer -0.72%  scfoundation -0.20%  cpa -6.19%
+fold seed 1: C3 33.48%  unique scbert -0.85%  scgpt -0.03%  gears +0.78%  geneformer +1.21%  scfoundation +0.66%  cpa -3.24%
+fold seed 2: C3 34.53%  unique scbert +0.51%  scgpt +0.78%  gears +0.56%  geneformer +0.79%  scfoundation +1.02%  cpa -3.30%
+fold seed 3: C3 33.24%  unique scbert +0.76%  scgpt +0.45%  gears +0.93%  geneformer +1.09%  scfoundation +0.95%  cpa -5.08%
+fold seed 4: C3 34.97%  unique scbert +0.15%  scgpt +0.49%  gears +0.82%  geneformer +0.47%  scfoundation +1.05%  cpa -4.42%
+       model  f_singles  f_model  f_both  unique_singles  unique_model  redundant  unexplained  unique_model_adv   ci_lo   ci_hi  unique_model_lower_pct  unique_model_upper_pct  p_perm
+      scbert    34.2321  28.8460 34.2351          5.3891        0.0030    28.8430      65.7649            0.0000 -0.0003  0.0003                 -2.8702                  3.0821  0.9980
+       scgpt    34.2321  26.5724 34.5155          7.9431        0.2834    26.2890      65.4845            0.0000 -0.0001  0.0002                 -1.3621                  2.1498  0.7890
+       gears    34.2321  23.7971 34.9588         11.1616        0.7266    23.0705      65.0412            0.0001 -0.0001  0.0003                 -1.4473                  3.1911  0.5490
+  geneformer    34.2321  23.2040 34.7993         11.5954        0.5672    22.6368      65.2007            0.0001 -0.0002  0.0003                 -2.0497                  3.3707  0.6990
+scfoundation    34.2321  19.3306 34.9274         15.5968        0.6952    18.6354      65.0726            0.0001 -0.0001  0.0003                 -1.1288                  2.8107  0.5425
+         cpa    34.2321  19.2954 29.7842         10.4889       -4.4479    23.7433      70.2158           -0.0004 -0.0007 -0.0001                 -7.7858                 -1.1650  0.0055
+               quantity   mean    min    max   std
+                 C3_pct 34.232 33.235 34.970 0.821
+        null_global_pct 20.758 20.464 20.938 0.202
+      null_adaptive_pct 28.182 27.271 29.068 0.636
+      unique_scbert_pct  0.003 -0.850  0.762 0.690
+       unique_scgpt_pct  0.283 -0.279  0.781 0.428
+       unique_gears_pct  0.727  0.534  0.933 0.173
+  unique_geneformer_pct  0.567 -0.719  1.206 0.773
+unique_scfoundation_pct  0.695 -0.196  1.047 0.521
+         unique_cpa_pct -4.448 -6.191 -3.242 1.246
+
+real	8m52.521s
+user	0m0.000s
+sys	0m0.015s

@@ -1,0 +1,19 @@
+                                                     quantity  estimate     ci_lo     ci_hi  pct_resid_var  p_perm
+                   C3 advantage over additive (gene-disjoint)   0.00153   0.00034   0.00294       16.63296  0.0180
+            C1_scbert advantage over additive (gene-disjoint)   0.00184   0.00078   0.00308       20.06217  0.0000
+             C1_scgpt advantage over additive (gene-disjoint)   0.00183   0.00079   0.00311       19.92774  0.0005
+             C1_gears advantage over additive (gene-disjoint)   0.00188   0.00085   0.00311       20.48557  0.0000
+        C1_geneformer advantage over additive (gene-disjoint)   0.00202   0.00094   0.00333       21.95746  0.0000
+      C1_scfoundation advantage over additive (gene-disjoint)   0.00198   0.00091   0.00323       21.51904  0.0000
+               C1_cpa advantage over additive (gene-disjoint)   0.00151   0.00045   0.00276       16.40579  0.0090
+      unique scbert contribution, C3 minus C1 (gene-disjoint)   0.00032  -0.00012   0.00076        3.42922  0.1670
+       unique scgpt contribution, C3 minus C1 (gene-disjoint)   0.00030  -0.00001   0.00063        3.29478  0.0690
+       unique gears contribution, C3 minus C1 (gene-disjoint)   0.00035   0.00001   0.00071        3.85261  0.0455
+  unique geneformer contribution, C3 minus C1 (gene-disjoint)   0.00049   0.00014   0.00091        5.32450  0.0135
+unique scfoundation contribution, C3 minus C1 (gene-disjoint)   0.00045   0.00012   0.00083        4.88609  0.0075
+         unique cpa contribution, C3 minus C1 (gene-disjoint)  -0.00002  -0.00045   0.00043       -0.22716  0.9440
+                training doubles per target (median; min-max) 111.00000 101.00000 121.00000            NaN     NaN
+
+real	39m43.891s
+user	0m0.000s
+sys	0m0.015s

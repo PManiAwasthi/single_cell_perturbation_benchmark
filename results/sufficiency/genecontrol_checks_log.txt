@@ -1,0 +1,14 @@
+                                 quantity  estimate    ci_lo   ci_hi  pct_resid_var  p_perm
+   null_global_gd advantage over additive   0.00161  0.00072 0.00255       17.50821  0.0000
+ null_adaptive_gd advantage over additive   0.00193  0.00075 0.00331       20.94976  0.0025
+  C3 minus null_global_gd (gene-disjoint)  -0.00008 -0.00092 0.00072       -0.87525  0.8680
+C3 minus null_adaptive_gd (gene-disjoint)  -0.00040 -0.00102 0.00016       -4.31680  0.2230
+                                                     contrast  estimate  pct_resid_var  se_gene_jackknife    jk_lo   jk_hi  jk_lo_pct  jk_hi_pct  p_perm  bh_q_nonCPA
+                   C3 advantage over additive (gene-disjoint)   0.00153       16.63296            0.00130 -0.00102 0.00408  -11.06523   44.33114  0.0180          NaN
+      unique scbert contribution, C3 minus C1 (gene-disjoint)   0.00032        3.42922            0.00025 -0.00018 0.00081   -1.92409    8.78252  0.1670      0.16700
+       unique scgpt contribution, C3 minus C1 (gene-disjoint)   0.00030        3.29478            0.00018 -0.00005 0.00066   -0.53784    7.12739  0.0690      0.08625
+       unique gears contribution, C3 minus C1 (gene-disjoint)   0.00035        3.85261            0.00022 -0.00007 0.00078   -0.78063    8.48586  0.0455      0.07583
+  unique geneformer contribution, C3 minus C1 (gene-disjoint)   0.00049        5.32450            0.00027 -0.00004 0.00102   -0.41954   11.06854  0.0135      0.03375
+unique scfoundation contribution, C3 minus C1 (gene-disjoint)   0.00045        4.88609            0.00023  0.00000 0.00090    0.02019    9.75198  0.0075      0.03375
+         unique cpa contribution, C3 minus C1 (gene-disjoint)  -0.00002       -0.22716            0.00031 -0.00062 0.00058   -6.77000    6.31568  0.9440          NaN
+{'slots': 310, 'median': 5.0, 'min': 0, 'max': 13, 'frac_slots_with_any': np.float64(0.9419354838709677)}
