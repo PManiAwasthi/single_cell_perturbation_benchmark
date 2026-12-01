@@ -1,5 +1,5 @@
 {
-  "title": "single_cell_perturbation_benchmark v1.1.0: analysis code for 'Deep-model predictions add no measurable information beyond a single-perturbation-based residual corrector on a CRISPRa double-perturbation benchmark'",
+  "title": "single_cell_perturbation_benchmark: analysis code for 'Deep-model predictions do not improve on model-free corrections of the additive expectation on a CRISPRa double-perturbation benchmark'",
   "upload_type": "software",
   "license": "MIT",
   "creators": [

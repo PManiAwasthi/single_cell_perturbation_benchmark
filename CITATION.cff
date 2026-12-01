@@ -1,6 +1,7 @@
 cff-version: 1.2.0
+doi: 10.5281/zenodo.24721959
 message: "If you use this software or its derived results, please cite the article below."
-title: "single_cell_perturbation_benchmark: information beyond single perturbations in deep combinatorial perturbation models"
+title: "single_cell_perturbation_benchmark: analysis code for 'Deep-model predictions do not improve on model-free corrections of the additive expectation on a CRISPRa double-perturbation benchmark'"
 abstract: >-
   Analysis code for an evaluation study of deep single-cell perturbation-response models
   against an additive baseline on combinatorial (double) perturbations. Separates four

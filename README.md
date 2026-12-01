@@ -9,7 +9,7 @@ All analyses operate on **publicly deposited, archived prediction artifacts** (A
 Nature Methods 2025; Zenodo record 16092690). No model is trained or retrained and no new experimental
 data are generated.
 
-**Archived release:** v1.2.0 — Zenodo DOI: `[TO BE INSERTED AFTER THE ZENODO RELEASE]`
+**Archived release:** v1.2.0 — Zenodo DOI: [10.5281/zenodo.24721959](https://doi.org/10.5281/zenodo.24721959)
 
 ---
 
