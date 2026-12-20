@@ -1,0 +1,41 @@
+{
+  "n_doubles": 122,
+  "n_genes": 1000,
+  "slope_median": 0.8308302907739731,
+  "slope_q25": 0.6773802611788176,
+  "slope_q75": 1.0185505230819445,
+  "slope_median_ci": [
+    0.7771118479014594,
+    0.8831687310541834
+  ],
+  "frac_slope_below_1": 0.7295081967213115,
+  "cos_a_R_median": -0.4524715173660808,
+  "frac_cos_negative": 0.7295081967213115,
+  "top5pct_genes_n": 50,
+  "top5pct_genes_share": 0.2185664525569729,
+  "top5pct_genes_share_ci": [
+    0.20451714787637215,
+    0.2346086255480537
+  ],
+  "top10pct_doubles_n": 12,
+  "top10pct_doubles_share": 0.3166591027413962,
+  "top_genes": [
+    "HBZ",
+    "HBG2",
+    "GYPB",
+    "SH3BGRL3",
+    "VIM",
+    "HBG1",
+    "GYPA",
+    "SRM",
+    "PTMA",
+    "RANBP1"
+  ],
+  "top_doubles": [
+    "CEBPE+CEBPA",
+    "CEBPB+CEBPA",
+    "SET+CEBPE",
+    "FEV+CBFA2T3",
+    "CEBPE+KLF1"
+  ]
+}

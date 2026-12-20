@@ -9,7 +9,7 @@ All analyses operate on **publicly deposited, archived prediction artifacts** (A
 Nature Methods 2025; Zenodo record 16092690). No model is trained or retrained and no new experimental
 data are generated.
 
-**Archived release:** v1.2.1 — Zenodo DOI (all versions): [10.5281/zenodo.24721958](https://doi.org/10.5281/zenodo.24721958); v1.2.0: [10.5281/zenodo.24721959](https://doi.org/10.5281/zenodo.24721959)
+**Archived release:** v1.2.2 — Zenodo DOI (all versions): [10.5281/zenodo.24721958](https://doi.org/10.5281/zenodo.24721958); v1.2.0: [10.5281/zenodo.24721959](https://doi.org/10.5281/zenodo.24721959)
 
 ---
 
@@ -79,9 +79,9 @@ bash scripts/run_all.sh
 ```
 
 `scripts/run_all.sh` runs, in order: archive-dependent experiments (p3b, p5, p3a, p3a_breadth, p4),
-metric robustness, the Section 3.9 analyses (`matched.py` -> `genecontrol.py` -> `consolidate.py` ->
+the descriptive residual biology of Section 3.3, metric robustness, the Section 3.9 analyses (`matched.py` -> `genecontrol.py` -> `consolidate.py` ->
 `attacks.py` -> `sensitivity.py`) and all figure scripts. Approximate CPU runtimes on one workstation:
-p4 1.5 min; metric robustness < 1 min; matched 9 min; genecontrol 25-30 min; consolidate 2 min;
+p4 1.5 min; residual_biology 1 min; metric robustness < 1 min; matched 9 min; genecontrol 25-30 min; consolidate 2 min;
 attacks 3 min; sensitivity < 1 min.
 
 ## Script -> output -> manuscript map
@@ -90,17 +90,18 @@ attacks 3 min; sensitivity < 1 min.
 |---|---|---|
 | Table 1, Fig. 1 (identities, residual summary) | `experiments/p4_conditional/run_p4.py`; `figures/make_figure1_v2.py` | `experiments/p4_conditional/outputs/identity_check.csv`, `residual_summary.csv`, `residual_vs_magnitude.csv`; `results/figures/Figure1_*` |
 | Table 2, Fig. 2 | `run_p4.py`; `figures/make_paper_figures.py` | `residual_bootstrap.csv`, `residual_partial_correlation.csv`, `residual_per_seed.csv`; `Figure2_*` |
+| Section 3.3 (sub-additivity slope, residual concentration over genes and doubles) | `analysis/biology/residual_biology.py` | `results/biology/residual_biology_summary.json`, `slope_per_double.csv`, `top_genes.csv`, `top_doubles.csv` |
 | Table 3, Fig. S1 | `src/run_metric_robustness.py`; `figures/make_supp_metric_fig.py` | `results/metric_robustness/table2_metric_robustness.csv`, `metric_branch_assignment.json`; `FigureS1_*` |
-| Table 4, Fig. 3, Table S9 | `run_p4.py` (section 6) | `residual_gene_analysis.csv` (per-split, primary), `residual_gene_analysis_ensemble.csv` (secondary), `residual_gene_analysis_by_split.csv`, `residual_matched_total.csv`; `Figure3_*` |
+| Fig. 3, Tables S9 and S15 | `run_p4.py` (section 6) | `residual_gene_analysis.csv` (per-split, primary), `residual_gene_analysis_ensemble.csv` (secondary), `residual_gene_analysis_by_split.csv`, `residual_matched_total.csv`; `Figure3_*` |
 | Fig. 4 | `run_p4.py`; `make_paper_figures.py` | `residual_quintiles.csv`; `Figure4_*` |
 | Fig. 5 | p3b, p5, p3a, p3a_breadth; `make_paper_figures.py` | `experiments/{p3b,p5,p3a,p3a_breadth}/outputs/*`; `Figure5_*` |
-| Tables 5-6, S1, S2, S7, S8a-b | `analysis/sufficiency/matched.py` (five fold assignments, averaged) | `results/sufficiency/table_S1, S2, S7, S8a_seed_runs, S8b_seed_summary`, `matched_per_unit_mean.csv`, `matched_per_unit_by_seed.csv` |
+| Table 4; Tables S1, S2, S7, S8a-b, S17 | `analysis/sufficiency/matched.py` (five fold assignments, averaged) | `results/sufficiency/table_S1, S2, S7, S8a_seed_runs, S8b_seed_summary`, `matched_per_unit_mean.csv`, `matched_per_unit_by_seed.csv` |
 | Table S14 | `analysis/sufficiency/c1_modelonly.py` | `results/sufficiency/table_S14_c1_model_only.csv` |
 | Table S13 | `analysis/sufficiency/scale_restricted.py` | `results/sufficiency/table_S13_scale_restricted.csv` |
-| Table 7 (split-matched row), Table S12 | `analysis/sufficiency/equalinfo.py` | `results/sufficiency/table_S12_equal_information.csv`, `equalinfo_*.csv` |
-| Table 7 (gene-disjoint row), Table S10 | `analysis/sufficiency/genecontrol.py` | `results/sufficiency/table_S10_gene_disjoint.csv`, `gene_disjoint_*.csv` |
+| Table 5 (split-matched row), Table S12 | `analysis/sufficiency/equalinfo.py` | `results/sufficiency/table_S12_equal_information.csv`, `equalinfo_*.csv` |
+| Table 5 (gene-disjoint row), Table S10 | `analysis/sufficiency/genecontrol.py` | `results/sufficiency/table_S10_gene_disjoint.csv`, `gene_disjoint_*.csv` |
 | Tables S3, S4, S6 | `analysis/sufficiency/consolidate.py` | `results/sufficiency/table_S3, S4, S6` |
-| Table 7, Table S5 | `analysis/sufficiency/attacks.py` (fold assignment 0) | `results/sufficiency/table_S5_robustness.csv` |
+| Tables S5 and S16 | `analysis/sufficiency/attacks.py` (fold assignment 0) | `results/sufficiency/table_S5_robustness.csv` |
 | Table S8c | `analysis/sufficiency/sensitivity.py` | `results/sufficiency/table_S8c_gene_jackknife.csv` |
 | Fig. 6 | `figures/make_figure6.py` | `results/figures/Figure6_*` |
 

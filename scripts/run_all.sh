@@ -11,6 +11,9 @@ python experiments/p3a/run_p3a.py
 python experiments/p3a_breadth/run_breadth.py
 python experiments/p4_conditional/run_p4.py
 
+echo "== descriptive biology of the residual (Section 3.3) =="
+python analysis/biology/residual_biology.py
+
 echo "== metric robustness =="
 python src/run_metric_robustness.py
 
