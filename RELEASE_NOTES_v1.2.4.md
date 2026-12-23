@@ -3,8 +3,8 @@ Code, frozen derived tables and the script-to-output map for the manuscript
 expectation on a CRISPRa double-perturbation benchmark".
 
 This release contains every analysis reported in the manuscript. It supersedes
-v1.2.0; the v1.2.1 and v1.2.2 tags were never published as releases, so their
-contents are included here.
+v1.2.0; the v1.2.1, v1.2.2 and v1.2.3 tags were never published as releases, so
+their contents are included here.
 
 ## Added since v1.2.0
 
@@ -50,9 +50,12 @@ three additions supporting Supplementary Results S8 and S11, none requiring retr
 - bootstrap confidence intervals for interaction-detection PR-AUC, resampled over
   the same (seed, perturbation) slot as the existing enrichment intervals, closing
   the one interval-free comparison in the supplement;
-- characterisation of the archived scBERT and UCE prediction streams, which are the
-  same stream to six decimal places and vary across doubles by under 3% of the
-  ground truth's within-gene spread;
+- characterisation of the archived prediction streams. Measured within a split, as it
+  must be, the scBERT stream is constant across the 62 doubles to float32 precision
+  (standard deviation 7e-09) and its profile correlates 0.9993 with the mean of that
+  split's held-out responses, so in this archive it behaves as a mean-type predictor;
+  UCE varies by 0.18% of the ground truth's within-gene spread, scGPT 13%, scFoundation
+  29%, GEARS 45% and Geneformer 96%;
 - residual gene concentration recomputed with haemoglobin and glycophorin genes
   removed, showing the concentration is reduced but not abolished.
 

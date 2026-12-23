@@ -124,6 +124,28 @@ def stream_characterisation(df: pd.DataFrame) -> pd.DataFrame:
     a = df[df.method == "scbert"].set_index(key)["prediction"].sort_index()
     b = df[df.method == "uce"].set_index(key)["prediction"].sort_index()
     both = pd.concat([a.rename("scbert"), b.rename("uce")], axis=1).dropna()
+    # What is the near-constant scBERT profile? Compare the within-split mean of each stream
+    # with the within-split mean of the held-out ground truths (the "dataset mean" profile).
+    const_rows = []
+    for m in ["scbert", "uce", "scgpt", "no_change"]:
+        sub = df[df.method == m]
+        if sub.empty:
+            continue
+        rs = []
+        for sd, g in sub.groupby("seed"):
+            c = g.groupby("gene_name")["prediction"].mean()
+            ybar = g.groupby("gene_name")["AB"].mean()
+            ctrl = g.groupby("gene_name")["ctrl"].mean()
+            rs.append((float(np.corrcoef(c, ybar)[0, 1]), float(np.corrcoef(c, ctrl)[0, 1])))
+        const_rows.append({"method": m,
+                           "r_with_split_mean_truth": float(np.mean([a for a, _ in rs])),
+                           "r_with_control": float(np.mean([b for _, b in rs]))})
+    pd.DataFrame(const_rows).to_csv(OUT / "stream_constant_profile.csv", index=False)
+    log("\n    within-split mean profile vs the split's mean ground truth:")
+    for r in const_rows:
+        log(f"      {r['method']:10s} r(mean truth) = {r['r_with_split_mean_truth']:.5f}  "
+            f"r(control) = {r['r_with_control']:.5f}")
+
     agree = {
         "n_aligned_rows": int(len(both)),
         "pearson_scbert_uce": float(both.scbert.corr(both.uce)),
