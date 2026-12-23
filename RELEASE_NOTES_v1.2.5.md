@@ -3,7 +3,7 @@ Code, frozen derived tables and the script-to-output map for the manuscript
 expectation on a CRISPRa double-perturbation benchmark".
 
 This release contains every analysis reported in the manuscript. It supersedes
-v1.2.0; the v1.2.1, v1.2.2 and v1.2.3 tags were never published as releases, so
+v1.2.0; the v1.2.1 to v1.2.4 tags were never published as releases, so
 their contents are included here.
 
 ## Added since v1.2.0
@@ -52,8 +52,9 @@ three additions supporting Supplementary Results S8 and S11, none requiring retr
   the one interval-free comparison in the supplement;
 - characterisation of the archived prediction streams. Measured within a split, as it
   must be, the scBERT stream is constant across the 62 doubles to float32 precision
-  (standard deviation 7e-09) and its profile correlates 0.9993 with the mean of that
-  split's held-out responses, so in this archive it behaves as a mean-type predictor;
+  (standard deviation 7e-09), which is why it scores exactly chance on the retrieval
+  metrics: a predictor whose output does not depend on the query induces one fixed
+  candidate ordering;
   UCE varies by 0.18% of the ground truth's within-gene spread, scGPT 13%, scFoundation
   29%, GEARS 45% and Geneformer 96%;
 - residual gene concentration recomputed with haemoglobin and glycophorin genes
