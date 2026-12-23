@@ -1,0 +1,4 @@
+gene_set,n_genes_dropped,n_genes,top5pct_n,top5pct_share,fold_over_even_spread,total_residual_ss,dropped_genes
+all readout genes,0,1000,50,0.2185664525569729,4.371329051139458,1121.8551361108089,
+excluding haemoglobin and glycophorin genes,6,994,50,0.18220757516458813,3.6441515032917624,1052.580180120919,GYPA;GYPB;GYPC;HBG1;HBG2;HBZ
+excluding a wider erythroid marker set,8,992,50,0.18098476843610367,3.6196953687220734,1046.1781147455865,GYPA;GYPB;GYPC;HBG1;HBG2;HBZ;SLC25A37;TFRC

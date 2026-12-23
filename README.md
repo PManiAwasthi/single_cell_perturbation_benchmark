@@ -89,8 +89,10 @@ attacks 3 min; sensitivity < 1 min.
 | Manuscript item | Script | Output |
 |---|---|---|
 | Table 1, Fig. 1 (identities, residual summary) | `experiments/p4_conditional/run_p4.py`; `figures/make_figure1_v2.py` | `experiments/p4_conditional/outputs/identity_check.csv`, `residual_summary.csv`, `residual_vs_magnitude.csv`; `results/figures/Figure1_*` |
-| Table 2, Fig. 2 | `run_p4.py`; `figures/make_paper_figures.py` | `residual_bootstrap.csv`, `residual_partial_correlation.csv`, `residual_per_seed.csv`; `Figure2_*` |
+| Table 2, Fig. 2 | `run_p4.py`; `analysis/sufficiency/consolidate.py`; `figures/make_paper_figures.py` | `residual_bootstrap.csv` (MSE, advantage), `results/sufficiency/table_S1_sufficiency.csv` (95% CI, shared with Table S1), `residual_partial_correlation.csv`, `residual_per_seed.csv`; `Figure2_*` |
 | Section 3.3 (sub-additivity slope, residual concentration over genes and doubles) | `analysis/biology/residual_biology.py` | `results/biology/residual_biology_summary.json`, `slope_per_double.csv`, `top_genes.csv`, `top_doubles.csv` |
+| Supplementary Results S11, Tables S18–S20 (bounds, prediction streams, erythroid sensitivity) | `analysis/sufficiency/consolidate.py`; `analysis/robustness/detection_streams_concentration.py` | `results/sufficiency/table_S2_commonality.csv`, `table_S12_equal_information.csv`, `table_S10b_gene_disjoint_nulls.csv`; `results/robustness/prauc_bootstrap.csv`, `stream_characterisation.csv`, `stream_scbert_uce_agreement.json`, `erythroid_sensitivity.csv` |
+| Section 3.5 retrieval metrics, Table S21 | `analysis/robustness/retrieval_metrics.py` | `results/robustness/retrieval_metrics.csv`, `retrieval_per_unit.csv` |
 | Table 3, Fig. S1 | `src/run_metric_robustness.py`; `figures/make_supp_metric_fig.py` | `results/metric_robustness/table2_metric_robustness.csv`, `metric_branch_assignment.json`; `FigureS1_*` |
 | Fig. 3, Tables S9 and S15 | `run_p4.py` (section 6) | `residual_gene_analysis.csv` (per-split, primary), `residual_gene_analysis_ensemble.csv` (secondary), `residual_gene_analysis_by_split.csv`, `residual_matched_total.csv`; `Figure3_*` |
 | Fig. 4 | `run_p4.py`; `make_paper_figures.py` | `residual_quintiles.csv`; `Figure4_*` |

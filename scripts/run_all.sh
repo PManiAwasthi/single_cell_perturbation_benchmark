@@ -14,6 +14,10 @@ python experiments/p4_conditional/run_p4.py
 echo "== descriptive biology of the residual (Section 3.3) =="
 python analysis/biology/residual_biology.py
 
+echo "== robustness: detection intervals, prediction streams, residual concentration =="
+python analysis/robustness/detection_streams_concentration.py
+python analysis/robustness/retrieval_metrics.py
+
 echo "== metric robustness =="
 python src/run_metric_robustness.py
 
