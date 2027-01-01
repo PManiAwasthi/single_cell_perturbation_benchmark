@@ -1,15 +1,38 @@
-# Information beyond single perturbations in deep combinatorial perturbation models
+![Two genes at once](banner.svg)
 
-Analysis code, frozen derived tables and figure scripts for the study
+# Two genes at once: do deep models beat a simple sum?
 
-> **Deep-model predictions add no measurable information beyond a single-perturbation-based residual
-> corrector on a CRISPRa double-perturbation benchmark** (P. Awasthi; submitted).
+Switch on gene A, and a cell changes. Switch on gene B, and it changes in another way. **But what happens if we switch on both?** Large deep-learning models try to predict it. The simplest guess needs no model at all: add the two single effects.
+
+This repository compares seven deep models with that simple sum, on 122 pairs of genes that were really measured.
+
+![Seven deep models against the sum](model_vs_sum.png)
+
+*Each dot is one pair of genes. Left of the line, the sum was closer to the measurement; right of it, the model was. Figure 2 of the study.*
+
+## What came out?
+
+| Question | Answer |
+|---|---|
+| Does any of the seven models have a smaller average error than the sum? | No. The sum has 0.0092, the best model 0.0141 (mean squared error, smaller is better). |
+| Does a model win at least sometimes? | Yes. The best one is closer for about 25 of 100 pairs. |
+| Can we improve the sum without a deep model? | Yes. A small correction that only sees the single effects comes down to 0.0060. |
+| Do the models know anything that this correction doesn't? | Nothing we could measure in the main comparison. In a stricter one, where both learn from fewer pairs, three of six models added something: about 2 to 6 percent. |
+
+**How far does this go?** It's one data set, one kind of cell, and predictions that the makers of the benchmark had already published. No model was trained again here. So it says nothing about all such models, or about other cells.
+
+## The study
+
+> **Deep-model predictions do not improve on model-free corrections of the additive expectation on a
+> CRISPRa double-perturbation benchmark** (P. Awasthi; submitted).
 
 All analyses operate on **publicly deposited, archived prediction artifacts** (Ahlmann-Eltze et al.,
 Nature Methods 2025; Zenodo record 16092690). No model is trained or retrained and no new experimental
 data are generated.
 
 **Archived release:** v1.2.5 — Zenodo DOI (all versions): [10.5281/zenodo.24721958](https://doi.org/10.5281/zenodo.24721958); v1.2.0: [10.5281/zenodo.24721959](https://doi.org/10.5281/zenodo.24721959)
+
+Everything below is for people who'd like to check or repeat the analysis.
 
 ---
 
@@ -157,3 +180,7 @@ reference classifier only. CPU only. See `SYSTEM.md`.
 ## Licence and citation
 
 Code: MIT (`LICENSE`). Please cite the article and the archived release (`CITATION.cff`).
+
+---
+
+*Part of [syllabus.exe](https://github.com/PManiAwasthi): I take AI apart to see how it really works.*
